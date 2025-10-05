@@ -1,0 +1,64 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Folder Include="UseCases\Auth\Queries\GetProfile\"/>
+        <Folder Include="UseCases\Category\Commands\AddCategory\"/>
+        <Folder Include="UseCases\Category\Commands\RemoveCategory\"/>
+        <Folder Include="UseCases\Category\Commands\UpdateCategory\"/>
+        <Folder Include="UseCases\Category\Queries\GetCategories\"/>
+        <Folder Include="UseCases\Category\Queries\GetCategory\"/>
+        <Folder Include="UseCases\Customer\Commands\AddCustomer\"/>
+        <Folder Include="UseCases\Customer\Commands\RemoveCustomer\"/>
+        <Folder Include="UseCases\Customer\Commands\UpdateCustomer\"/>
+        <Folder Include="UseCases\Customer\Queries\GetCustomers\"/>
+        <Folder Include="UseCases\Customer\Queries\GetCustomer\"/>
+        <Folder Include="UseCases\Employee\Commands\AddEmployee\"/>
+        <Folder Include="UseCases\Employee\Commands\RemoveEmployee\"/>
+        <Folder Include="UseCases\Employee\Commands\UpdateEmployee\"/>
+        <Folder Include="UseCases\Employee\Queries\GetEmployee\"/>
+        <Folder Include="UseCases\Employee\Queries\GetEmployees\"/>
+        <Folder Include="UseCases\Order\Commands\ApplyPromotion\"/>
+        <Folder Include="UseCases\Order\Commands\CancelOrder\"/>
+        <Folder Include="UseCases\Order\Commands\CreateOrder\"/>
+        <Folder Include="UseCases\Order\Commands\PayOrder\"/>
+        <Folder Include="UseCases\Order\Commands\RemovePromotion\"/>
+        <Folder Include="UseCases\Order\Queries\GetOrders\"/>
+        <Folder Include="UseCases\Order\Queries\GetOrder\"/>
+        <Folder Include="UseCases\Payment\Commands\CreateRedirectUrl\"/>
+        <Folder Include="UseCases\Payment\Commands\VerifyRedirect\"/>
+        <Folder Include="UseCases\Payment\Queries\GetOrderPayment\"/>
+        <Folder Include="UseCases\Product\Commands\AddProduct\"/>
+        <Folder Include="UseCases\Product\Commands\RemoveProduct\"/>
+        <Folder Include="UseCases\Product\Commands\UpdateProduct\"/>
+        <Folder Include="UseCases\Product\Queries\GetProducts\"/>
+        <Folder Include="UseCases\Product\Queries\GetProduct\"/>
+        <Folder Include="UseCases\Promotion\Commands\AddPromotion\"/>
+        <Folder Include="UseCases\Promotion\Commands\RemovePromotion\"/>
+        <Folder Include="UseCases\Promotion\Commands\UpdatePromotion\"/>
+        <Folder Include="UseCases\Promotion\Queries\GetPromotions\"/>
+        <Folder Include="UseCases\Promotion\Queries\GetPromotion\"/>
+        <Folder Include="UseCases\Supplier\Commands\AddSupplier\"/>
+        <Folder Include="UseCases\Supplier\Commands\RemoveSupplier\"/>
+        <Folder Include="UseCases\Supplier\Commands\UpdateSupplier\"/>
+        <Folder Include="UseCases\Supplier\Queries\GetSuppliers\"/>
+        <Folder Include="UseCases\Supplier\Queries\GetSupplier\"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SM.Core\SM.Core.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MediatR" Version="13.0.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.9"/>
+        <PackageReference Include="Riok.Mapperly" Version="4.2.1"/>
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6"/>
+    </ItemGroup>
+
+</Project>
