@@ -8,7 +8,9 @@ namespace SM.API.Extensions.HttpContext;
 
 public static class HttpContextConfig {
   public static IServiceCollection AddHttpContext(this IServiceCollection services, IConfiguration config) {
-    services.AddScoped<ICurrentUser, CurrentUser>()
+    services
+      .AddHttpContextAccessor()
+      .AddScoped<ICurrentUser, CurrentUser>()
       .AddAuthentication(options => {
         options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
         options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;

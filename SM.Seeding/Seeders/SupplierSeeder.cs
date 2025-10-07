@@ -14,6 +14,10 @@ public class SupplierSeeder(AppDbContext dbContext) : IDbSeeder {
       new("Công ty 123", "0933123456", "123@gmail.com", "Đà Nẵng")
     };
 
+    for (var i = 1; i <= suppliers.Count; i++) {
+      suppliers[i - 1].Id = Utils.IntStringToGuid(i.ToString());
+    }
+
     await supplierSet.AddRangeAsync(suppliers);
     await dbContext.SaveChangesAsync();
   }

@@ -15,7 +15,7 @@ public static class SwaggerDoc {
       c.DocInclusionPredicate((docName, apiDesc) =>
         string.Equals(apiDesc.GroupName, docName, StringComparison.OrdinalIgnoreCase)
       );
-      // c.TagActionsBy(api => [api.ActionDescriptor.RouteValues["controller"]]);
+      c.TagActionsBy(api => [api.ActionDescriptor.RouteValues["controller"]]);
 
       var jwtScheme = new OpenApiSecurityScheme {
         Name = "Authorization",

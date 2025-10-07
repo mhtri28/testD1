@@ -7,6 +7,7 @@ namespace SM.Application.Mapper;
 
 [Mapper]
 public partial class UserMapper {
+  [MapperIgnoreSource(nameof(User.Password))]
   public partial UserDto ToDto(User user);
 
   private static string MapRole(Role role) {

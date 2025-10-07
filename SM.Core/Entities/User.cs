@@ -2,9 +2,9 @@
 
 namespace SM.Core.Entities;
 
-public class User(string username, string passwordHashed, string? fullName, Role role = Role.Staff) : Base {
+public class User(string username, string password, string? fullName, Role role = Role.Staff) : Base {
   public string Username { get; private set; } = username;
-  public string Password { get; private set; } = passwordHashed;
+  public string Password { get; private set; } = password;
   public string? FullName { get; private set; } = fullName;
   public Role Role { get; private set; } = role;
   public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;

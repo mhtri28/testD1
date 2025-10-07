@@ -16,6 +16,10 @@ public class CategorySeeder(AppDbContext dbContext) : IDbSeeder {
       new("Mỹ phẩm")
     };
 
+    for (var i = 1; i <= categories.Count; i++) {
+      categories[i - 1].Id = Utils.IntStringToGuid(i.ToString());
+    }
+
     await categorySet.AddRangeAsync(categories);
     await dbContext.SaveChangesAsync();
   }

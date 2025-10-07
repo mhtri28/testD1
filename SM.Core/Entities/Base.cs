@@ -1,5 +1,5 @@
 ﻿namespace SM.Core.Entities;
 
 public abstract class Base {
-  public int Id { get; private set; }
+  public Guid Id { get; set; } = Guid.NewGuid();
 }

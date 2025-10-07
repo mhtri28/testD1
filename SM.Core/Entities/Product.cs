@@ -1,15 +1,15 @@
 ﻿namespace SM.Core.Entities;
 
 public class Product(
-  int categoryId,
-  int supplierId,
+  Guid categoryId,
+  Guid supplierId,
   string productName,
   decimal price,
   string unit = "pcs",
   string? barcode = null
 ) : Base {
-  public int CategoryId { get; private set; } = categoryId;
-  public int SupplierId { get; private set; } = supplierId;
+  public Guid CategoryId { get; private set; } = categoryId;
+  public Guid SupplierId { get; private set; } = supplierId;
   public string ProductName { get; private set; } = productName;
   public string? Barcode { get; private set; } = barcode;
   public decimal Price { get; private set; } = price;
@@ -23,11 +23,11 @@ public class Product(
     Barcode = barcode;
   }
 
-  public void UpdateCategory(int categoryId) {
+  public void UpdateCategory(Guid categoryId) {
     CategoryId = categoryId;
   }
 
-  public void UpdateSupplier(int supplierId) {
+  public void UpdateSupplier(Guid supplierId) {
     SupplierId = supplierId;
   }
 }

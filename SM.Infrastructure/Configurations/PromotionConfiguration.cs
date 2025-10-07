@@ -9,9 +9,6 @@ public class PromotionConfiguration : IEntityTypeConfiguration<Promotion> {
     builder.ToTable("Promotions");
 
     builder.HasKey(p => p.Id);
-    builder.Property(p => p.Id)
-      .ValueGeneratedOnAdd();
-
     builder.Property(p => p.PromoCode)
       .IsRequired()
       .HasMaxLength(50);
@@ -30,7 +27,8 @@ public class PromotionConfiguration : IEntityTypeConfiguration<Promotion> {
     builder.Property(p => p.UsedCount).IsRequired();
 
     builder.Property(p => p.DiscountType)
-      .HasConversion<string>();
+      .HasConversion<string>()
+      .IsRequired();
 
     builder.Property(p => p.Status)
       .HasConversion<string>();

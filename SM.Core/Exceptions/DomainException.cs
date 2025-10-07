@@ -1,4 +1,9 @@
 ﻿namespace SM.Core.Exceptions;
 
-[Serializable]
-public abstract class DomainException(string message) : SystemException(message);
+public abstract class DomainException(string error) : SystemException(error);
+
+public class InvalidPromotionException(string error) : DomainException(error);
+
+public class InvalidStatusChangeException(string error) : DomainException(error);
+
+public class OutOfStockException(string error) : DomainException(error);

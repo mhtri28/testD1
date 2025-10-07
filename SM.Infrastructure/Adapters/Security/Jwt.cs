@@ -35,9 +35,10 @@ public class Jwt(IConfiguration config) : IJwt {
       issuer,
       audience,
       claims,
-      expires,
+      expires: expires,
       signingCredentials: creds
     );
+
     return new JwtSecurityTokenHandler().WriteToken(token);
   }
 }

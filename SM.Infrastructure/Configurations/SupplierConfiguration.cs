@@ -10,9 +10,6 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier> {
 
     builder.HasKey(s => s.Id);
 
-    builder.Property(s => s.Id)
-      .ValueGeneratedOnAdd();
-
     builder.Property(s => s.Name)
       .IsRequired()
       .HasMaxLength(200);

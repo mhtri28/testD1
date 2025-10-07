@@ -62,7 +62,11 @@ public class ProductSeeder(AppDbContext dbContext) : IDbSeeder {
     };
 
     var products = data.Select(p =>
-      new Product(p.CategoryId, p.SupplierId, p.Name, p.Price, p.Unit, p.Barcode)
+      new Product(
+        Utils.IntStringToGuid(p.CategoryId.ToString()),
+        Utils.IntStringToGuid(p.SupplierId.ToString()),
+        p.Name, p.Price, p.Unit, p.Barcode
+      )
     ).ToList();
 
     await productSet.AddRangeAsync(products);

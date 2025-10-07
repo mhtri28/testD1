@@ -9,20 +9,18 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.5"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.9"/>
-    </ItemGroup>
-
-    <ItemGroup>
-        <Folder Include="Controller\Callback\"/>
-        <Folder Include="Controller\DirectCall\Contracts\Request\"/>
-        <Folder Include="Controller\DirectCall\Controllers\"/>
-        <Folder Include="Controller\Webhook\"/>
     </ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\SM.Application\SM.Application.csproj"/>
         <ProjectReference Include="..\SM.Core\SM.Core.csproj"/>
         <ProjectReference Include="..\SM.Infrastructure\SM.Infrastructure.csproj"/>
+        <ProjectReference Include="..\SM.Seeding\SM.Seeding.csproj"/>
     </ItemGroup>
 
 </Project>

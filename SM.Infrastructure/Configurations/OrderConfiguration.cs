@@ -9,23 +9,18 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order> {
     builder.ToTable("Orders");
 
     builder.HasKey(o => o.Id);
-    builder.Property(o => o.Id)
-      .ValueGeneratedOnAdd();
-
-    builder.Property(o => o.TotalAmount)
-      .HasPrecision(18, 2)
-      .IsRequired();
 
     builder.Property(o => o.DiscountAmount)
       .HasPrecision(18, 2)
       .IsRequired();
 
     builder.Property(o => o.Status)
+      .HasConversion<string>()
       .IsRequired();
 
     builder.Property(o => o.OrderDate);
 
-    builder.HasMany(o => o.OrderItems)
+    builder.HasMany(o => o.Items)
       .WithOne()
       .HasForeignKey(oi => oi.OrderId)
       .OnDelete(DeleteBehavior.Cascade);

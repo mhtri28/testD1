@@ -10,9 +10,6 @@ public class InventoryConfiguration : IEntityTypeConfiguration<Inventory> {
 
     builder.HasKey(i => i.Id);
 
-    builder.Property(i => i.Id)
-      .ValueGeneratedOnAdd();
-
     builder.Property(i => i.ProductId)
       .IsRequired();
 

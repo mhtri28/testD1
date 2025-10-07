@@ -3,5 +3,5 @@
 namespace SM.Core.Repositories;
 
 public interface IPaymentRepository : IRepository<Payment> {
-  Task<Payment?> GetByOrderIdAsync(int orderId);
+  Task<Payment?> GetByOrderIdAsync(Guid orderId);
 }

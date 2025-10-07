@@ -10,10 +10,12 @@ public class OrderSeeder(AppDbContext dbContext) : IDbSeeder {
   public async Task SeedAsync() {
     var orderSet = dbContext.Set<Order>();
     var customerSet = dbContext.Set<Customer>();
+    var userSet = dbContext.Set<User>();
     var productSet = dbContext.Set<Product>();
     var promotionSet = dbContext.Set<Promotion>();
 
     var customers = await customerSet.ToListAsync();
+    var users = await userSet.ToListAsync();
     var products = await productSet.ToListAsync();
     var promotions = await promotionSet.ToListAsync();
 
@@ -22,43 +24,31 @@ public class OrderSeeder(AppDbContext dbContext) : IDbSeeder {
 
     for (var i = 1; i <= 30; i++) {
       var customer = customers[rand.Next(customers.Count)];
-      var userId = rand.Next(2, 4);
+      var user = users[rand.Next(users.Count)];
+      var order = new Order(customer.Id, user.Id);
 
       var chosenProducts = products.OrderBy(_ => rand.Next()).Take(rand.Next(2, 6));
       var items = new List<OrderItem>();
-      decimal total = 0;
-
       foreach (var product in chosenProducts) {
-        var quantity = rand.Next(1, 4);
-        items.Add(new OrderItem(i, product.Id, quantity, product.Price));
-        total += product.Price * quantity;
+        var orderItem = new OrderItem(order.Id, product.Id, rand.Next(1, 5), product.Price);
+        items.Add(orderItem);
       }
 
-      int? promoId = null;
-      decimal discount = 0;
+      order.SetItems(items);
 
-      if (promotions.Any() && rand.NextDouble() < 0.3) {
-        var promo = promotions[rand.Next(promotions.Count)];
-
-        if (promo.IsValid() && total >= promo.MinOrderAmount) {
-          promoId = promo.Id;
-
-          discount = promo.DiscountType switch {
-            DiscountType.Percent => Math.Round(total * (promo.DiscountValue / 100), 2),
-            DiscountType.Fixed => promo.DiscountValue,
-            _ => 0
-          };
-
-          if (discount > total) {
-            discount = total;
-          }
-
-          promo.IncrementUsedCount();
-        }
+      var promotion = promotions[rand.Next(promotions.Count)];
+      if (!promotion.IsValid()) {
+        continue;
       }
 
-      var order = new Order(customer.Id, userId, total, items, promoId, discount);
-      order.Paid();
+      var discountAmount = 0m;
+      if (promotion.DiscountType == DiscountType.Fixed) {
+        discountAmount = decimal.Min(discountAmount, order.TotalPrice);
+      } else {
+        discountAmount = promotion.DiscountValue / 100 * order.TotalPrice;
+      }
+
+      order.ApplyPromotion(promotion.Id, discountAmount);
       orders.Add(order);
     }
 

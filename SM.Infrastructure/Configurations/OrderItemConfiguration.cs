@@ -10,18 +10,11 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem> {
 
     builder.HasKey(oi => oi.Id);
 
-    builder.Property(oi => oi.Id)
-      .ValueGeneratedOnAdd();
-
     builder.Property(oi => oi.Price)
       .HasPrecision(18, 2)
       .IsRequired();
 
     builder.Property(oi => oi.Quantity)
-      .IsRequired();
-
-    builder.Property(oi => oi.Subtotal)
-      .HasPrecision(18, 2)
       .IsRequired();
 
     builder.HasOne<Product>()

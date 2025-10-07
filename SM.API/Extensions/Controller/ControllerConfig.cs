@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
-using SM.API.Controller.DirectCall.Filters;
+using SM.API.Filters;
 using SM.Application.Service;
 
 namespace SM.API.Extensions.Controller;

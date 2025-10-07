@@ -1,13 +1,13 @@
 ﻿namespace SM.Application.DTOs;
 
 public class OrderDto : Dto {
-  public int Id { get; init; }
-  public int CustomerId { get; init; }
-  public int UserId { get; init; }
-  public int? PromoId { get; init; }
+  public Guid CustomerId { get; init; }
+  public Guid UserId { get; init; }
+  public Guid? PromoId { get; init; }
   public DateTime OrderDate { get; init; }
   public string Status { get; init; } = "";
+  public string TotalPrice { get; init; } = "";
   public decimal TotalAmount { get; init; }
   public decimal DiscountAmount { get; init; }
-  public List<OrderItemDto> OrderItems { get; init; } = [];
+  public List<OrderItemDto> Items { get; init; } = [];
 }

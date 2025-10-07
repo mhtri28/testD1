@@ -3,5 +3,5 @@
 namespace SM.Core.Repositories;
 
 public interface IInventoryRepository : IRepository<Inventory> {
-  Task<Inventory?> GetByProductIdAsync(int productId);
+  Task<Inventory?> GetByProductIdAsync(Guid productId);
 }

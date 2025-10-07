@@ -1,5 +1,8 @@
 using SM.API.Extensions;
+using SM.API.Middlewares;
 using SM.Infrastructure;
+using SM.Seeding;
+using Swashbuckle.AspNetCore.SwaggerUI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,12 +24,28 @@ builder.Services.AddCors(options => {
 builder.Services.AddExtension(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
 
+builder.Services.AddScoped<MasterSeeder>();
+
 var app = builder.Build();
+
+if (Environment.GetCommandLineArgs().Contains("--seed")) {
+  using var scope = app.Services.CreateScope();
+  var seeder = scope.ServiceProvider.GetRequiredService<MasterSeeder>();
+
+  await seeder.SeedAllAsync();
+
+  Console.WriteLine("Database seeding completed successfully.");
+  return;
+}
+
 app.UseSwagger();
-app.UseSwaggerUI(c => { c.SwaggerEndpoint("/swagger/v1/swagger.json", "Endpoints API"); });
+app.UseSwaggerUI(c => {
+  c.SwaggerEndpoint("/swagger/v1/swagger.json", "Endpoints API");
+  c.DocExpansion(DocExpansion.None);
+});
+app.UseMiddleware<ExceptionHandlerMiddleware>();
 app.UseHttpsRedirection();
 app.UseCors(allowFrontendPolicy);
 app.UseAuthentication();
-
 app.MapControllers();
 app.Run();

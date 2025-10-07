@@ -1,0 +1,15 @@
+﻿namespace SM.Application.Exceptions;
+
+public abstract class AppException(string error) : SystemException(error);
+
+public class BadRequestException(string error) : AppException(error);
+
+public class UnauthorizedException(string error) : AppException(error);
+
+public class ForbiddenException(string error) : AppException(error);
+
+public class NotFoundException(string error) : AppException(error);
+
+public class ConflictException(string error) : AppException(error);
+
+public class UnprocessableException(string error) : AppException(error);

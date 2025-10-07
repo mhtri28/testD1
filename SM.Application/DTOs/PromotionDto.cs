@@ -1,7 +1,6 @@
 ﻿namespace SM.Application.DTOs;
 
 public class PromotionDto : Dto {
-  public int Id { get; init; }
   public string PromoCode { get; init; } = "";
   public string? Description { get; init; }
   public string DiscountType { get; init; } = "";
