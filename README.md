@@ -1,6 +1,6 @@
 # Dev Script
 
-Script **`dev.ps1`** giúp tự động hóa các tác vụ.**.
+Script **`dev.ps1`** giúp tự động hóa các tác vụ.
 
 ---
 
@@ -9,7 +9,7 @@ Script **`dev.ps1`** giúp tự động hóa các tác vụ.**.
 * **PowerShell 7+** (Windows, macOS hoặc Linux)
 * **.NET 8 SDK** (hoặc tương thích)
 * Quyền cài global tool nếu `dotnet-ef` chưa được cài.
-* Cơ sơ dữ liệu: **MySQL**
+* Cơ sở dữ liệu: **MySQL**
 
 ---
 
