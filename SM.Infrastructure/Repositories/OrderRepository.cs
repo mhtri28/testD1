@@ -7,6 +7,13 @@ using SM.Infrastructure.Database;
 namespace SM.Infrastructure.Repositories;
 
 public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderRepository {
+  // Override GetByIdAsync to include Items
+  public new async Task<Order?> GetByIdAsync(Guid id, CancellationToken ct = default) {
+    return await Set
+      .Include(o => o.Items)
+      .FirstOrDefaultAsync(o => o.Id == id, ct);
+  }
+
   public async Task<(List<Order> Orders, int Total)> GetListAsync(
     int page,
     int pageSize,
