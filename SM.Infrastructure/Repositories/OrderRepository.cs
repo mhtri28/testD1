@@ -1,8 +1,54 @@
-﻿using SM.Core.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using SM.Core.Entities;
+using SM.Core.Enums;
 using SM.Core.Repositories;
 using SM.Infrastructure.Database;
 
 namespace SM.Infrastructure.Repositories;
 
 public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderRepository {
+  public async Task<(List<Order> Orders, int Total)> GetListAsync(
+    int page,
+    int pageSize,
+    Guid? customerId = null,
+    OrderStatus? status = null,
+    DateTime? fromDate = null,
+    DateTime? toDate = null,
+    CancellationToken ct = default
+  ) {
+    var query = Set
+      .Include(o => o.Items) // Include OrderItems
+      .AsQueryable();
+
+    // Filter by customerId
+    if (customerId.HasValue) {
+      query = query.Where(o => o.CustomerId == customerId.Value);
+    }
+
+    // Filter by status
+    if (status.HasValue) {
+      query = query.Where(o => o.Status == status.Value);
+    }
+
+    // Filter by date range
+    if (fromDate.HasValue) {
+      query = query.Where(o => o.OrderDate >= fromDate.Value);
+    }
+
+    if (toDate.HasValue) {
+      query = query.Where(o => o.OrderDate <= toDate.Value);
+    }
+
+    // Get total count
+    var total = await query.CountAsync(ct);
+
+    // Apply pagination and order by date desc
+    var orders = await query
+      .OrderByDescending(o => o.OrderDate)
+      .Skip((page - 1) * pageSize)
+      .Take(pageSize)
+      .ToListAsync(ct);
+
+    return (orders, total);
+  }
 }

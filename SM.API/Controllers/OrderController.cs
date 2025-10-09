@@ -3,11 +3,18 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SM.API.Response;
 using SM.Application.UseCases.OrderUC.Commands.CreateOrder;
+using SM.Application.UseCases.OrderUC.Queries.GetOrders;
 
 namespace SM.API.Controllers;
 
 [Authorize]
 public class OrderController(IMediator mediator) : BaseController {
+  [HttpGet]
+  public async Task<IActionResult> GetList([FromQuery] GetOrdersCommand cmd) {
+    var result = await mediator.Send(cmd);
+    return AppResponse.OkList(result.Orders, cmd.Page, cmd.PageSize, result.Total);
+  }
+
   [HttpPost]
   public async Task<IActionResult> Create([FromBody] CreateOrderCommand cmd) {
     var result = await mediator.Send(cmd);
