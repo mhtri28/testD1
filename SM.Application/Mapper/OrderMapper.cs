@@ -12,4 +12,13 @@ public partial class OrderMapper {
   private static string MapOrderStatus(OrderStatus status) {
     return status.ToString();
   }
+
+  private static string MapTotalPrice(decimal totalPrice) {
+    return totalPrice.ToString("N0");
+  }
+
+  private static List<OrderItemDto> MapItems(List<OrderItem> items) {
+    var itemMapper = new OrderItemMapper();
+    return items.Select(item => itemMapper.ToDto(item)).ToList();
+  }
 }
