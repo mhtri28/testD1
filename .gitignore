@@ -24,3 +24,5 @@ secrets.json
 .vs/
 .vscode/
 TestResults/
+
+SM.API/appsettings.json

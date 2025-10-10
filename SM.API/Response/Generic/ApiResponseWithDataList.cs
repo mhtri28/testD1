@@ -1,8 +1,8 @@
 ﻿namespace SM.API.Response.Generic;
 
 public record ApiResponseWithDataList<T>(
-  PaginationMeta Meta,
-  IEnumerable<T>? Data,
-  string Message = "Request successful",
-  int Status = 200
-) : ApiResponseWithData<IEnumerable<T>>;
+  int Status,
+  string Message,
+  IEnumerable<T> Data,
+  PaginationMeta Meta
+) : ApiResponseWithData<IEnumerable<T>>(Status, Message, Data);

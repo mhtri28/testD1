@@ -9,11 +9,11 @@ public static class AppResponse {
   }
 
   public static ObjectResult Ok<T>(T data, string message = "Thao tác thành công") {
-    return Build(200, new ApiResponseWithData<T>(data, message));
+    return Build(200, new ApiResponseWithData<T>(200, message, data));
   }
 
   public static ObjectResult OkNoData() {
-    return Build(204, new ApiResponse("Thao tác thành công", 204));
+    return Build(204, new ApiResponse(204, "Thao tác thành công"));
   }
 
   public static ObjectResult OkList<T>(
@@ -24,9 +24,10 @@ public static class AppResponse {
     string message = "Request successful"
   ) {
     return Build(200, new ApiResponseWithDataList<T>(
-      new PaginationMeta(page, pageSize, total, (int)Math.Ceiling(total / (double)pageSize)),
+      200,
+      message,
       data,
-      message
+      new PaginationMeta(page, pageSize, total, (int)Math.Ceiling(total / (double)pageSize))
     ));
   }
 
@@ -37,8 +38,9 @@ public static class AppResponse {
     string message = "Đăng nhập thành công"
   ) {
     return Build(200, new ApiResponseWithData<TokenDto>(
-      new TokenDto(accessToken, refreshToken, expiresAt),
-      message
+      200,
+      message,
+      new TokenDto(accessToken, refreshToken, expiresAt)
     ));
   }
 

@@ -1,6 +1,6 @@
 ﻿namespace SM.API.Response.Generic;
 
 public record ApiResponse(
-  string Message = "Request successful",
-  int Status = 200
+  int Status = 200,
+  string Message = "Request successful"
 );
