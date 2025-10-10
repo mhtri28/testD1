@@ -13,6 +13,6 @@ public class AuthController(IMediator mediator) : BaseController {
   [ProducesResponseType(typeof(ApiResponseWithData<TokenDto>), 200)]
   public async Task<IActionResult> Login([FromBody] LoginCommand cmd) {
     var result = await mediator.Send(cmd);
-    return AppResponse.OkToken(result.AccessToken, message: "Đăng nhập thành công");
+    return AppResponse.OkToken(result.AccessToken, result.RefreshToken, message: "Đăng nhập thành công");
   }
 }
