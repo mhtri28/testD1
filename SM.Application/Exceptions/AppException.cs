@@ -1,4 +1,6 @@
-﻿namespace SM.Application.Exceptions;
+﻿using FluentValidation.Results;
+
+namespace SM.Application.Exceptions;
 
 public abstract class AppException(string error) : SystemException(error);
 
@@ -13,3 +15,13 @@ public class NotFoundException(string error) : AppException(error);
 public class ConflictException(string error) : AppException(error);
 
 public class UnprocessableException(string error) : AppException(error);
+
+public class AppValidationException(List<ValidationFailure> failures)
+  : AppException("Dữ liệu đầu vào không hợp lệ!") {
+  public IDictionary<string, string[]> Details { get; } = failures
+    .GroupBy(f => char.ToLowerInvariant(f.PropertyName[0]) + f.PropertyName[1..])
+    .ToDictionary(
+      g => g.Key,
+      g => g.Select(e => e.ErrorMessage).ToArray()
+    );
+}

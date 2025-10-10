@@ -45,6 +45,7 @@ public class ExceptionHandlerMiddleware(RequestDelegate next, ILogger<ExceptionH
       NotFoundException => AppResponse.NotFound(ex.Message),
       ConflictException => AppResponse.Conflict(ex.Message),
       UnprocessableException => AppResponse.UnprocessableEntity(ex.Message),
+      AppValidationException avex => AppResponse.UnprocessableEntity(avex.Message, avex.Details),
       _ => AppResponse.InternalServerError()
     };
     context.Response.ContentType = "application/json";
