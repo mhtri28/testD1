@@ -1,6 +1,6 @@
 ﻿using MediatR;
 using SM.Application.Mapper;
-using SM.Application.UseCases.CategoryUC.Commands.AddCategory;
+using SM.Application.Exceptions;
 using SM.Core.Entities;
 using SM.Core.Repositories;
 
@@ -20,7 +20,7 @@ public class AddPromotionHandler(IPromotionRepository promotionRepository) : IRe
         );
 
         if (!promotion.IsValid())
-            throw new ArgumentException("Thông tin khuyến mãi không hợp lệ");
+            throw new UnprocessableException("Thông tin khuyến mãi không hợp lệ");
 
         var addedPromotion = await promotionRepository.AddAsync(promotion, ct);
         var mapper = new PromotionMapper();
