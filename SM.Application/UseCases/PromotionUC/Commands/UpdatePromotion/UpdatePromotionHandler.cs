@@ -1,0 +1,27 @@
+﻿using MediatR;
+using SM.Application.Exceptions;
+using SM.Core.Repositories;
+
+namespace SM.Application.UseCases.PromotionUC.Commands.UpdatePromotion;
+
+public class UpdatePromotionHandler(IPromotionRepository promotionRepository) : IRequestHandler<UpdatePromotionCommand, Unit> {
+    public async Task<Unit> Handle(UpdatePromotionCommand cmd, CancellationToken ct) {
+        var promotion = await promotionRepository.GetByIdAsync(cmd.Id, ct);
+        if (promotion == null) {
+            throw new NotFoundException("Không tìm thấy khuyến mãi");
+        }
+        promotion.UpdatePromotion(
+            cmd.PromoCode,
+            cmd.Description,
+            cmd.DiscountType,
+            cmd.DiscountValue,
+            cmd.StartDate,
+            cmd.EndDate,
+            cmd.MinOrderAmount,
+            cmd.UsageLimit,
+            cmd.Status
+        );
+        await promotionRepository.UpdateAsync(promotion, ct);
+        return Unit.Value;
+    }
+}
