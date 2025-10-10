@@ -1,6 +1,5 @@
 ﻿using MediatR;
 using SM.Application.Exceptions;
-using SM.Core.Exceptions;
 using SM.Core.Repositories;
 
 namespace SM.Application.UseCases.PromotionUC.Commands.RemovePromotion;
@@ -13,7 +12,7 @@ public class RemovePromotionHandler(IPromotionRepository promotionRepository) : 
         }
 
         if (!promotion.CanRemove()) {
-            throw new InvalidOperationException("Không thể xóa khuyến mãi khi đang hoạt động hoặc đã được sử dụng.");
+            throw new ConflictException("Không thể xóa khuyến mãi khi đang hoạt động hoặc đã được sử dụng.");
         }
 
         await promotionRepository.DeleteAsync(promotion, ct);
