@@ -21,9 +21,11 @@ public class LoginHandler(
     }
 
     var token = jwt.GenerateToken(user);
+    var refreshToken = jwt.GenerateRefreshToken(user);
 
     return new LoginResult {
-      AccessToken = token
+      AccessToken = token,
+      RefreshToken = refreshToken,
     };
   }
 }

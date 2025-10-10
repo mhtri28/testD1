@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SM.API.Response.Generic;
+using SM.Application.UseCases.AuthUC.Commands.Login.Token;
 
 namespace SM.API.Response;
 
@@ -36,15 +37,14 @@ public static class AppResponse {
   }
 
   public static ObjectResult OkToken(
-    string accessToken,
-    string? refreshToken = null,
-    DateTime? expiresAt = null,
+    TokenResult accessToken,
+    TokenResult refreshToken,
     string message = "Đăng nhập thành công"
   ) {
     return Build(200, new ApiResponseWithData<TokenDto>(
       200,
       message,
-      new TokenDto(accessToken, refreshToken, expiresAt)
+      new TokenDto(accessToken, refreshToken)
     ));
   }
 

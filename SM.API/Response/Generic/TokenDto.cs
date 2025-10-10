@@ -1,7 +1,9 @@
-﻿namespace SM.API.Response.Generic;
+﻿using SM.Application.UseCases.AuthUC.Commands.Login.Token;
+
+namespace SM.API.Response.Generic;
 
 public record TokenDto(
-  string AccessToken,
-  string? RefreshToken = null,
+  TokenResult AccessToken,
+  TokenResult RefreshToken,
   DateTime? ExpiresAt = null
 );
