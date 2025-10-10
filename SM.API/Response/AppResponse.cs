@@ -12,6 +12,10 @@ public static class AppResponse {
     return Build(200, new ApiResponseWithData<T>(200, message, data));
   }
 
+  public static ObjectResult OkNoData(string message = "Thao tác thành công") {
+    return Build(200, new { Status = 200, Message = message });
+  }
+
   public static ObjectResult OkNoData() {
     return Build(204, new ApiResponse(204, "Thao tác thành công"));
   }

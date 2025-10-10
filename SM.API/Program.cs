@@ -47,5 +47,6 @@ app.UseMiddleware<ExceptionHandlerMiddleware>();
 app.UseHttpsRedirection();
 app.UseCors(allowFrontendPolicy);
 app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.Run();
