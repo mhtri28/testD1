@@ -12,57 +12,86 @@ public class Promotion(
   decimal minOrderAmount = 0,
   int usageLimit = 0
 ) : Base {
-  public string PromoCode { get; private set; } = promoCode;
-  public string? Description { get; private set; } = description;
-  public DiscountType DiscountType { get; private set; } = discountType;
-  public decimal DiscountValue { get; private set; } = discountValue;
-  public DateTime StartDate { get; private set; } = startDate;
-  public DateTime EndDate { get; private set; } = endDate;
-  public decimal MinOrderAmount { get; private set; } = minOrderAmount;
-  public int UsageLimit { get; private set; } = usageLimit;
-  public int UsedCount { get; private set; }
-  public PromotionStatus Status { get; private set; } = PromotionStatus.Active;
+    public string PromoCode { get; private set; } = promoCode;
+    public string? Description { get; private set; } = description;
+    public DiscountType DiscountType { get; private set; } = discountType;
+    public decimal DiscountValue { get; private set; } = discountValue;
+    public DateTime StartDate { get; private set; } = startDate;
+    public DateTime EndDate { get; private set; } = endDate;
+    public decimal MinOrderAmount { get; private set; } = minOrderAmount;
+    public int UsageLimit { get; private set; } = usageLimit;
+    public int UsedCount { get; private set; }
+    public PromotionStatus Status { get; private set; } = PromotionStatus.Active;
 
-  public void UpdateInformation(
+    public void UpdatePromotion(
+    string promoCode,
     string? description,
     DiscountType discountType,
     decimal discountValue,
     DateTime startDate,
     DateTime endDate,
     decimal minOrderAmount,
-    int usageLimit
-  ) {
-    Description = description;
-    DiscountType = discountType;
-    DiscountValue = discountValue;
-    StartDate = startDate;
-    EndDate = endDate;
-    MinOrderAmount = minOrderAmount;
-    UsageLimit = usageLimit;
-  }
+    int usageLimit,
+    PromotionStatus status
+) {
+        if (startDate > endDate)
+            throw new Exception("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
 
-  public void UpdatePromoCode(string promoCode) {
-    PromoCode = promoCode;
-  }
+        if (UsedCount == 0) {
+            PromoCode = promoCode;
+            Description = description;
+            DiscountType = discountType;
+            DiscountValue = discountValue;
+            StartDate = startDate;
+            EndDate = endDate;
+            MinOrderAmount = minOrderAmount;
+            UsageLimit = usageLimit;
+            Status = status;
+            return;
+        }
 
-  public void IncrementUsedCount() {
-    UsedCount++;
-  }
+        Description = description ?? Description;
 
-  public void Activate() {
-    Status = PromotionStatus.Active;
-  }
+        if (endDate < EndDate) {
+            if (endDate < StartDate)
+                throw new Exception("Ngày kết thúc không được nhỏ hơn ngày bắt đầu hiện tại.");
+        }
+        else if (endDate > EndDate) {
+            EndDate = endDate;
+        }
 
-  public void Inactivate() {
-    Status = PromotionStatus.Inactive;
-  }
+        if (usageLimit > UsageLimit)
+            UsageLimit = usageLimit;
 
-  public bool IsValid() {
-    var now = DateTime.UtcNow;
-    return
-      now >= StartDate &&
-      now <= EndDate &&
-      UsedCount < UsageLimit &&
-      Status != PromotionStatus.Inactive;
-  }
+        Status = status;
+    }
+
+    public void UpdatePromoCode(string promoCode) {
+        PromoCode = promoCode;
+    }
+
+    public void IncrementUsedCount() {
+        UsedCount++;
+    }
+
+    public void Activate() {
+        Status = PromotionStatus.Active;
+    }
+
+    public void Inactivate() {
+        Status = PromotionStatus.Inactive;
+    }
+
+    public bool IsValid() {
+        var now = DateTime.UtcNow;
+        return
+          now >= StartDate &&
+          now <= EndDate &&
+          UsedCount < UsageLimit &&
+          Status != PromotionStatus.Inactive;
+    }
+
+    public bool CanRemove() {
+        return UsedCount == 0;
+    }
 }
