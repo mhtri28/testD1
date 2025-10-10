@@ -4,9 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 using SM.API.Response;
 using SM.API.Response.Generic;
 using SM.Application.DTOs;
+using SM.Application.UseCases.OrderUC.Commands.ApplyPromotion;
 using SM.Application.UseCases.OrderUC.Commands.CancelOrder;
 using SM.Application.UseCases.OrderUC.Commands.CreateOrder;
 using SM.Application.UseCases.OrderUC.Commands.MarkOrderAsPaid;
+using SM.Application.UseCases.OrderUC.Commands.RemovePromotion;
 using SM.Application.UseCases.OrderUC.Queries.GetOrderById;
 using SM.Application.UseCases.OrderUC.Queries.GetOrders;
 
@@ -45,6 +47,33 @@ public class OrderController(IMediator mediator) : BaseController {
   public async Task<IActionResult> Create([FromBody] CreateOrderCommand cmd) {
     var result = await mediator.Send(cmd);
     return AppResponse.Ok(result.Order, message: "Tạo đơn hàng thành công");
+  }
+
+  [HttpPut("{id:guid}/apply-promotion")]
+  [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> ApplyPromotion(Guid id, [FromBody] ApplyPromotionRequest request) {
+    var cmd = new ApplyPromotionCommand {
+      OrderId = id,
+      PromoCode = request.PromoCode
+    };
+    var result = await mediator.Send(cmd);
+    return AppResponse.Ok(result.Order, message: result.Message);
+  }
+
+  [HttpPut("{id:guid}/remove-promotion")]
+  [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> RemovePromotion(Guid id) {
+    var cmd = new RemovePromotionCommand { OrderId = id };
+    var result = await mediator.Send(cmd);
+    return AppResponse.Ok(result.Order, message: result.Message);
   }
 
   [HttpPut("{id:guid}/mark-as-paid")]
