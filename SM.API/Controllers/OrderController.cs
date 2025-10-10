@@ -7,6 +7,7 @@ using SM.Application.DTOs;
 using SM.Application.UseCases.OrderUC.Commands.CancelOrder;
 using SM.Application.UseCases.OrderUC.Commands.CreateOrder;
 using SM.Application.UseCases.OrderUC.Commands.MarkOrderAsPaid;
+using SM.Application.UseCases.OrderUC.Queries.GetOrderById;
 using SM.Application.UseCases.OrderUC.Queries.GetOrders;
 
 namespace SM.API.Controllers;
@@ -21,6 +22,18 @@ public class OrderController(IMediator mediator) : BaseController {
   public async Task<IActionResult> GetList([FromQuery] GetOrdersCommand cmd) {
     var result = await mediator.Send(cmd);
     return AppResponse.OkList(result.Orders, cmd.Page, cmd.PageSize, result.Total);
+  }
+
+  [HttpGet("{id:guid}")]
+  [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> GetById(Guid id) {
+    var query = new GetOrderByIdQuery { OrderId = id };
+    var result = await mediator.Send(query);
+    return AppResponse.Ok(result.Order, message: "Lấy thông tin đơn hàng thành công");
   }
 
   [HttpPost]
