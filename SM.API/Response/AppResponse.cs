@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SM.Application.DTOs;
+using SM.API.Response.Generic;
 
 namespace SM.API.Response;
 
@@ -8,14 +8,13 @@ public static class AppResponse {
     return new ObjectResult(payload) { StatusCode = status };
   }
 
-  public static ObjectResult Ok<T>(T data, string message = "Request successful") where T : Dto {
-    return Build(200, new { Status = 200, Message = message, Data = data });
+  public static ObjectResult Ok<T>(T data, string message = "Thao tác thành công") {
+    return Build(200, new ApiResponseWithData<T>(data, message));
   }
 
   public static ObjectResult OkNoData() {
-    return Build(204, new { Status = 204, Message = "Thao tác thành công" });
+    return Build(204, new ApiResponse("Thao tác thành công", 204));
   }
-
 
   public static ObjectResult OkList<T>(
     IEnumerable<T> data,
@@ -23,67 +22,54 @@ public static class AppResponse {
     int pageSize,
     int total,
     string message = "Request successful"
-  ) where T : Dto {
-    var totalPage = (int)Math.Ceiling(total / (double)pageSize);
-
-    return Build(200, new {
-      Status = 200,
-      Message = message,
-      Data = data,
-      Meta = new {
-        Page = page,
-        PageSize = pageSize,
-        Total = total,
-        TotalPage = totalPage
-      }
-    });
+  ) {
+    return Build(200, new ApiResponseWithDataList<T>(
+      new PaginationMeta(page, pageSize, total, (int)Math.Ceiling(total / (double)pageSize)),
+      data,
+      message
+    ));
   }
 
   public static ObjectResult OkToken(
     string accessToken,
     string? refreshToken = null,
     DateTime? expiresAt = null,
-    string message = "Authentication successful"
+    string message = "Đăng nhập thành công"
   ) {
-    return Build(200, new {
-      Status = 200,
-      Message = message,
-      Data = new {
-        AccessToken = accessToken,
-        RefreshToken = refreshToken,
-        ExpiresAt = expiresAt
-      }
-    });
+    return Build(200, new ApiResponseWithData<TokenDto>(
+      new TokenDto(accessToken, refreshToken, expiresAt),
+      message
+    ));
   }
 
   public static ObjectResult BadRequest(string error = "Bad request") {
-    return Build(400, new { Status = 400, Error = error });
+    return Build(400, new ApiErrorResponse(error, 400));
   }
 
   public static ObjectResult Unauthorized(string error = "Unauthorized") {
-    return Build(401, new { Status = 401, Error = error });
+    return Build(401, new ApiErrorResponse(error, 401));
   }
 
   public static ObjectResult Forbidden(string error = "Forbidden") {
-    return Build(403, new { Status = 403, Error = error });
+    return Build(403, new ApiErrorResponse(error, 403));
   }
 
   public static ObjectResult NotFound(string error = "Resource not found") {
-    return Build(404, new { Status = 404, Error = error });
+    return Build(404, new ApiErrorResponse(error, 404));
   }
 
   public static ObjectResult Conflict(string error = "Conflict") {
-    return Build(409, new { Status = 409, Error = error });
+    return Build(409, new ApiErrorResponse(error, 409));
   }
 
   public static ObjectResult UnprocessableEntity(
     string error = "Validation failed",
     object? details = null
   ) {
-    return Build(422, new { Status = 422, Error = error, Details = details });
+    return Build(422, new ApiErrorResponse(error, 422, details));
   }
 
   public static ObjectResult InternalServerError(string error = "Internal server error") {
-    return Build(500, new { Status = 500, Error = error });
+    return Build(500, new ApiErrorResponse(error, 500));
   }
 }
