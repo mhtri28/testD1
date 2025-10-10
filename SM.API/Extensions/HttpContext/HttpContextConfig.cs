@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using SM.API.Extensions.HttpContext.Implements;
+using SM.API.Response;
 using SM.Application.Service.Security;
 
 namespace SM.API.Extensions.HttpContext;
@@ -28,6 +29,15 @@ public static class HttpContextConfig {
           IssuerSigningKey = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(config["Jwt:Secret"]!)
           )
+        };
+        options.Events = new JwtBearerEvents {
+          OnChallenge = context => {
+            context.HandleResponse();
+            context.Response.ContentType = "application/json";
+            context.Response.StatusCode = 401;
+            var result = AppResponse.Unauthorized("Token không hợp lệ hoặc hết hạn");
+            return context.Response.WriteAsJsonAsync(result.Value);
+          }
         };
       });
     return services;
