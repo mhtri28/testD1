@@ -18,7 +18,7 @@ public class RefreshTokenHandler(
     public async Task<RefreshTokenResult> Handle(RefreshTokenCommand cmd, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(cmd.RefreshToken))
-            throw new BadRequestException("Refresh token is required");
+            throw new BadRequestException("Cần có refresh token");
 
         var tokenHandler = new JwtSecurityTokenHandler();
         var secretKey = config["Jwt:Secret"]!;
@@ -43,14 +43,14 @@ public class RefreshTokenHandler(
 
             var tokenType = jwtToken.Claims.FirstOrDefault(c => c.Type == "TokenType")?.Value;
             if (tokenType != "Refresh")
-                throw new UnauthorizedException("Invalid token type");
+                throw new UnauthorizedException("Loại token không hợp lệ");
 
             var id = principal.FindFirst("Id")?.Value;
-            if (id is null) throw new UnauthorizedException("Invalid token claims");
+            if (id is null) throw new UnauthorizedException("Token claims không hợp lệ");
 
             var user = await userRepository.GetByIdAsync(Guid.Parse(id));
             if (user == null)
-                throw new NotFoundException("User not found");
+                throw new NotFoundException("Không tìm thấy người dùng");
 
             var accessToken = jwt.GenerateToken(user);
             var refreshToken = jwt.GenerateRefreshToken(user);
@@ -62,11 +62,11 @@ public class RefreshTokenHandler(
         }
         catch (SecurityTokenExpiredException)
         {
-            throw new UnauthorizedException("Refresh token has expired");
+            throw new UnauthorizedException("Refresh token đã hết hạn");
         }
         catch (Exception)
         {
-            throw new UnauthorizedException("Invalid refresh token");
+            throw new UnauthorizedException("Refresh token không hợp lệ");
         }
     }
 }
