@@ -2,6 +2,8 @@
 
 namespace SM.Core.Repositories;
 
-public interface IUserRepository : IRepository<User> {
-  Task<User?> GetByUsernameAsync(string username);
+public interface IUserRepository : IRepository<User>
+{
+
+    Task<User?> GetByUsernameAsync(string username);
 }
