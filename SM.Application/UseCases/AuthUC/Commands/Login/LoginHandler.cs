@@ -13,7 +13,7 @@ public class LoginHandler(
   public async Task<LoginResult> Handle(LoginCommand cmd, CancellationToken ct) {
     var user = await userRepository.GetByUsernameAsync(cmd.Username);
     if (user == null || !passwordHasher.VerifyPassword(cmd.Password, user.Password)) {
-      throw new NotFoundException("Thông tin đăng nhập không hợp lệ");
+      throw new NotFoundException("Sai tài khoản hoặc mật khẩu");
     }
 
     var token = jwt.GenerateToken(user);
