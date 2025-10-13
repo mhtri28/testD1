@@ -12,12 +12,8 @@ public class LoginHandler(
 ) : IRequestHandler<LoginCommand, LoginResult> {
   public async Task<LoginResult> Handle(LoginCommand cmd, CancellationToken ct) {
     var user = await userRepository.GetByUsernameAsync(cmd.Username);
-    if (user == null) {
-      throw new NotFoundException("User not found");
-    }
-
-    if (!passwordHasher.VerifyPassword(cmd.Password, user.Password)) {
-      throw new BadRequestException("Invalid password");
+    if (user == null || !passwordHasher.VerifyPassword(cmd.Password, user.Password)) {
+      throw new NotFoundException("Thông tin đăng nhập không hợp lệ");
     }
 
     var token = jwt.GenerateToken(user);
