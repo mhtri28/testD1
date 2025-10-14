@@ -12,13 +12,15 @@ var allowedOrigins = builder.Configuration
   .GetSection("AllowedOrigins")
   .Get<string[]>();
 
-builder.Services.AddCors(options => {
-  options.AddPolicy(allowFrontendPolicy, policy => {
-    policy.WithOrigins(allowedOrigins!)
-      .AllowAnyHeader()
-      .AllowAnyMethod()
-      .AllowCredentials();
-  });
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(allowFrontendPolicy, policy =>
+    {
+        policy.WithOrigins(allowedOrigins!)
+          .AllowAnyHeader()
+          .AllowAnyMethod()
+          .AllowCredentials();
+    });
 });
 
 builder.Services.AddExtension(builder.Configuration);
@@ -28,25 +30,27 @@ builder.Services.AddScoped<MasterSeeder>();
 
 var app = builder.Build();
 
-if (Environment.GetCommandLineArgs().Contains("--seed")) {
-  using var scope = app.Services.CreateScope();
-  var seeder = scope.ServiceProvider.GetRequiredService<MasterSeeder>();
+if (Environment.GetCommandLineArgs().Contains("--seed"))
+{
+    using var scope = app.Services.CreateScope();
+    var seeder = scope.ServiceProvider.GetRequiredService<MasterSeeder>();
 
-  await seeder.SeedAllAsync();
+    await seeder.SeedAllAsync();
 
-  Console.WriteLine("Database seeding completed successfully.");
-  return;
+    Console.WriteLine("Database seeding completed successfully.");
+    return;
 }
 
 app.UseSwagger();
-app.UseSwaggerUI(c => {
-  c.SwaggerEndpoint("/swagger/v1/swagger.json", "Endpoints API");
-  c.DocExpansion(DocExpansion.None);
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Endpoints API");
+    c.DocExpansion(DocExpansion.None);
 });
 app.UseMiddleware<ExceptionHandlerMiddleware>();
 app.UseHttpsRedirection();
 app.UseCors(allowFrontendPolicy);
-app.UseAuthentication();
-app.UseAuthorization();
+//app.UseAuthentication();
+//app.UseAuthorization();
 app.MapControllers();
 app.Run();
