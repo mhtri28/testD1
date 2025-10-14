@@ -13,11 +13,6 @@
         <Folder Include="UseCases\PromotionUC\Queries\GetPromotions\" />
         <Folder Include="UseCases\PromotionUC\Queries\GetPromotion\" />
         <Folder Include="Behaviors\" />
-        <Folder Include="UseCases\CustomerUC\Commands\AddCustomer\" />
-        <Folder Include="UseCases\CustomerUC\Commands\RemoveCustomer\" />
-        <Folder Include="UseCases\CustomerUC\Commands\UpdateCustomer\" />
-        <Folder Include="UseCases\CustomerUC\Queries\GetCustomers\" />
-        <Folder Include="UseCases\CustomerUC\Queries\GetCustomer\" />
         <Folder Include="UseCases\EmployeeUC\Commands\AddEmployee\" />
         <Folder Include="UseCases\EmployeeUC\Commands\RemoveEmployee\" />
         <Folder Include="UseCases\EmployeeUC\Commands\UpdateEmployee\" />
@@ -38,11 +33,6 @@
         <Folder Include="UseCases\ProductUC\Commands\UpdateProduct\" />
         <Folder Include="UseCases\ProductUC\Queries\GetProducts\" />
         <Folder Include="UseCases\ProductUC\Queries\GetProduct\" />
-        <Folder Include="UseCases\SupplierUC\Commands\AddSupplier\" />
-        <Folder Include="UseCases\SupplierUC\Commands\RemoveSupplier\" />
-        <Folder Include="UseCases\SupplierUC\Commands\UpdateSupplier\" />
-        <Folder Include="UseCases\SupplierUC\Queries\GetSuppliers\" />
-        <Folder Include="UseCases\SupplierUC\Queries\GetSupplier\" />
     </ItemGroup>
 
     <ItemGroup>
