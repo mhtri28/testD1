@@ -8,6 +8,7 @@
 
     <ItemGroup>
         <Folder Include="UseCases\AuthUC\Queries\GetProfile\" />
+        <Folder Include="UseCases\LogisticUC\Command\" />
         <Folder Include="UseCases\PromotionUC\Commands\AddPromotion\" />
         <Folder Include="UseCases\PromotionUC\Commands\UpdatePromotion\" />
         <Folder Include="UseCases\PromotionUC\Queries\GetPromotions\" />
