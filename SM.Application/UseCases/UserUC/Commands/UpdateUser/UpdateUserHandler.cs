@@ -18,8 +18,6 @@ namespace SM.Application.UseCases.UserUC.Commands.UpdateUser
             }
             if (command.Role != null)
                 user.UpdateRole((Role)Enum.Parse(typeof(Role), command.Role));
-            if (command.Password != null)
-                user.UpdatePassword(passwordHasher.HashPassword(command.Password));
 
             await userRepository.UpdateAsync(user);
 
