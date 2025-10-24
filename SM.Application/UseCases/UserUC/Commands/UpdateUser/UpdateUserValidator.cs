@@ -12,7 +12,7 @@ namespace SM.Application.UseCases.UserUC.Commands.UpdateUser
         {
             userRepository = _userRepository;
             RuleFor(x => x.Id)
-                .NotEmpty().WithMessage("Cung cap Guid")
+                .NotEmpty().WithMessage("Guid là bắt buộc")
                 .MustAsync(async (userId, ct) =>
                 {
                     var user = await userRepository.GetByIdAsync(userId);

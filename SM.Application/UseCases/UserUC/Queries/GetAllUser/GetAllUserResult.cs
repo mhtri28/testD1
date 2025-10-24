@@ -5,7 +5,7 @@
         Guid Id,
         string FullName,
         string UserName,
-        string Roll,
+        string Role,
         DateTime CreatedAt
     );
 }
