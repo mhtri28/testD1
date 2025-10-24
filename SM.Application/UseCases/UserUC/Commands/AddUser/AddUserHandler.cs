@@ -12,8 +12,8 @@ namespace SM.Application.UseCases.UserUC.Commands.AddUser
 
         public async Task<AddUserResult> Handle(AddUserCommand command, CancellationToken ct)
         {
-
-            var user = new User(command.UserName, passwordHasher.HashPassword(command.Password), command.FullName, (Role)Enum.Parse(typeof(Role), command.Role));
+            var password = "12345678";
+            var user = new User(command.UserName, passwordHasher.HashPassword(password), command.FullName, (Role)Enum.Parse(typeof(Role), command.Role));
             await userRepository.AddAsync(user);
 
             return new AddUserResult(" hehe , ban da them user moi thanh cong");
