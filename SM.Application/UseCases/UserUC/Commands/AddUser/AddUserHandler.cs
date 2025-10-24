@@ -16,7 +16,7 @@ namespace SM.Application.UseCases.UserUC.Commands.AddUser
             var user = new User(command.UserName, passwordHasher.HashPassword(password), command.FullName, (Role)Enum.Parse(typeof(Role), command.Role));
             await userRepository.AddAsync(user);
 
-            return new AddUserResult(" hehe , ban da them user moi thanh cong");
+            return new AddUserResult("Thêm mới người dùng thành công");
         }
     }
 }
