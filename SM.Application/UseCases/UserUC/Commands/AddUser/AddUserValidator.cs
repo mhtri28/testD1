@@ -15,9 +15,6 @@ namespace SM.Application.UseCases.UserUC.Commands.AddUser
                 .NotEmpty().WithMessage("Tên tài khoản không được bỏ trống")
                 .MinimumLength(8).WithMessage("Chiều dài tên tài khoản tối thiểu là  8")
                 .MustAsync(BeUniqueUsername).WithMessage("Tên đăng nhập đã tồn tại, vui lòng chọn tên khác.");
-            RuleFor(x => x.Password)
-                .NotEmpty().WithMessage("Mật khẩu không được bỏ trống")
-                .MinimumLength(8).WithMessage("Chiều dài mât khẩu tối thiểu là  8");
             RuleFor(x => x.FullName)
                 .NotEmpty().WithMessage("Tên người dùng không được bỏ trống")
                 .MinimumLength(8).WithMessage("Chiều dài tên người dùng tối thiểu là  8");
