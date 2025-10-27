@@ -11,19 +11,17 @@ public class LoginHandler(
   IJwt jwt
 ) : IRequestHandler<LoginCommand, LoginResult> {
   public async Task<LoginResult> Handle(LoginCommand cmd, CancellationToken ct) {
-    var user = await userRepository.GetByUsernameAsync(cmd.Username);
-    if (user == null) {
-      throw new NotFoundException("User not found");
-    }
-
-    if (!passwordHasher.VerifyPassword(cmd.Password, user.Password)) {
-      throw new BadRequestException("Invalid password");
+    var user = await userRepository.GetByUsernameAsync(cmd.UserName);
+    if (user == null || !passwordHasher.VerifyPassword(cmd.Password, user.Password)) {
+      throw new NotFoundException("Sai tài khoản hoặc mật khẩu");
     }
 
     var token = jwt.GenerateToken(user);
+    var refreshToken = jwt.GenerateRefreshToken(user);
 
     return new LoginResult {
-      AccessToken = token
+      AccessToken = token,
+      RefreshToken = refreshToken,
     };
   }
 }

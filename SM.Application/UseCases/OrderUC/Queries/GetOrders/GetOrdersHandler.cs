@@ -1,0 +1,39 @@
+using MediatR;
+using SM.Application.Mapper;
+using SM.Core.Enums;
+using SM.Core.Repositories;
+
+namespace SM.Application.UseCases.OrderUC.Queries.GetOrders;
+
+public class GetOrdersHandler(IOrderRepository orderRepository)
+  : IRequestHandler<GetOrdersCommand, GetOrdersResult> {
+  public async Task<GetOrdersResult> Handle(GetOrdersCommand cmd, CancellationToken ct) {
+    // Parse status string to enum
+    OrderStatus? status = null;
+    if (!string.IsNullOrWhiteSpace(cmd.Status)) {
+      if (Enum.TryParse<OrderStatus>(cmd.Status, true, out var parsedStatus)) {
+        status = parsedStatus;
+      }
+    }
+
+    // Get orders from repository
+    var (orders, total) = await orderRepository.GetListAsync(
+      cmd.Page,
+      cmd.PageSize,
+      cmd.CustomerId,
+      status,
+      cmd.FromDate,
+      cmd.ToDate,
+      ct
+    );
+
+    // Map to DTOs
+    var mapper = new OrderMapper();
+    var orderDtos = orders.Select(o => mapper.ToDto(o)).ToList();
+
+    return new GetOrdersResult {
+      Orders = orderDtos,
+      Total = total
+    };
+  }
+}

@@ -7,17 +7,12 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Folder Include="UseCases\AuthUC\Queries\GetProfile\"/>
-        <Folder Include="UseCases\PromotionUC\Commands\AddPromotion\"/>
-        <Folder Include="UseCases\PromotionUC\Commands\UpdatePromotion\"/>
-        <Folder Include="UseCases\PromotionUC\Queries\GetPromotions\"/>
-        <Folder Include="UseCases\PromotionUC\Queries\GetPromotion\"/>
+        <Folder Include="UseCases\AuthUC\Queries\GetProfile\" />
+        <Folder Include="UseCases\PromotionUC\Commands\AddPromotion\" />
+        <Folder Include="UseCases\PromotionUC\Commands\UpdatePromotion\" />
+        <Folder Include="UseCases\PromotionUC\Queries\GetPromotions\" />
+        <Folder Include="UseCases\PromotionUC\Queries\GetPromotion\" />
         <Folder Include="Behaviors\" />
-        <Folder Include="UseCases\CustomerUC\Commands\AddCustomer\" />
-        <Folder Include="UseCases\CustomerUC\Commands\RemoveCustomer\" />
-        <Folder Include="UseCases\CustomerUC\Commands\UpdateCustomer\" />
-        <Folder Include="UseCases\CustomerUC\Queries\GetCustomers\" />
-        <Folder Include="UseCases\CustomerUC\Queries\GetCustomer\" />
         <Folder Include="UseCases\EmployeeUC\Commands\AddEmployee\" />
         <Folder Include="UseCases\EmployeeUC\Commands\RemoveEmployee\" />
         <Folder Include="UseCases\EmployeeUC\Commands\UpdateEmployee\" />
@@ -38,11 +33,6 @@
         <Folder Include="UseCases\ProductUC\Commands\UpdateProduct\" />
         <Folder Include="UseCases\ProductUC\Queries\GetProducts\" />
         <Folder Include="UseCases\ProductUC\Queries\GetProduct\" />
-        <Folder Include="UseCases\SupplierUC\Commands\AddSupplier\" />
-        <Folder Include="UseCases\SupplierUC\Commands\RemoveSupplier\" />
-        <Folder Include="UseCases\SupplierUC\Commands\UpdateSupplier\" />
-        <Folder Include="UseCases\SupplierUC\Queries\GetSuppliers\" />
-        <Folder Include="UseCases\SupplierUC\Queries\GetSupplier\" />
     </ItemGroup>
 
     <ItemGroup>
@@ -50,8 +40,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="FluentValidation" Version="12.0.0"/>
-        <PackageReference Include="MediatR" Version="13.0.0"/>
+        <PackageReference Include="FluentValidation" Version="12.0.0" />
+        <PackageReference Include="MediatR" Version="13.0.0" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.9" />
         <PackageReference Include="Riok.Mapperly" Version="4.2.1" />
         <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />

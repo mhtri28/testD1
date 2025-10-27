@@ -1,8 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SM.Application.Service;
 using SM.Application.Service.Security;
 using SM.Core.Repositories;
+using SM.Infrastructure.Adapters;
 using SM.Infrastructure.Adapters.Security;
 using SM.Infrastructure.Database;
 using SM.Infrastructure.Repositories;
@@ -20,6 +22,9 @@ public static class ServiceRegistration {
     services
       .AddScoped<IJwt, Jwt>()
       .AddScoped<IPasswordHasher, PasswordHasher>();
+
+    // Transaction Manager
+    services.AddScoped<ITransactionManager, TransactionManager>();
 
     // Repositories
     services

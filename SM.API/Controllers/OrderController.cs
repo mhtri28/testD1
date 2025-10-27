@@ -1,0 +1,103 @@
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using SM.API.Response;
+using SM.API.Response.Generic;
+using SM.Application.DTOs;
+using SM.Application.UseCases.OrderUC.Commands.ApplyPromotion;
+using SM.Application.UseCases.OrderUC.Commands.CancelOrder;
+using SM.Application.UseCases.OrderUC.Commands.CreateOrder;
+using SM.Application.UseCases.OrderUC.Commands.MarkOrderAsPaid;
+using SM.Application.UseCases.OrderUC.Commands.RemovePromotion;
+using SM.Application.UseCases.OrderUC.Queries.GetOrderById;
+using SM.Application.UseCases.OrderUC.Queries.GetOrders;
+
+namespace SM.API.Controllers;
+
+[Authorize]
+public class OrderController(IMediator mediator) : BaseController {
+  [HttpGet]
+  [ProducesResponseType(typeof(ApiResponseWithDataList<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> GetList([FromQuery] GetOrdersCommand cmd) {
+    var result = await mediator.Send(cmd);
+    return AppResponse.OkList(result.Orders, cmd.Page, cmd.PageSize, result.Total);
+  }
+
+  [HttpGet("{id:guid}")]
+  [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> GetById(Guid id) {
+    var query = new GetOrderByIdQuery { OrderId = id };
+    var result = await mediator.Send(query);
+    return AppResponse.Ok(result.Order, message: "Lấy thông tin đơn hàng thành công");
+  }
+
+  [HttpPost]
+  [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> Create([FromBody] CreateOrderCommand cmd) {
+    var result = await mediator.Send(cmd);
+    return AppResponse.Ok(result.Order, message: "Tạo đơn hàng thành công");
+  }
+
+  [HttpPut("{id:guid}/apply-promotion")]
+  [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> ApplyPromotion(Guid id, [FromBody] ApplyPromotionRequest request) {
+    var cmd = new ApplyPromotionCommand {
+      OrderId = id,
+      PromoCode = request.PromoCode
+    };
+    var result = await mediator.Send(cmd);
+    return AppResponse.Ok(result.Order, message: result.Message);
+  }
+
+  [HttpPut("{id:guid}/remove-promotion")]
+  [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> RemovePromotion(Guid id) {
+    var cmd = new RemovePromotionCommand { OrderId = id };
+    var result = await mediator.Send(cmd);
+    return AppResponse.Ok(result.Order, message: result.Message);
+  }
+
+  [HttpPut("{id:guid}/mark-as-paid")]
+  [ProducesResponseType(typeof(ApiResponse), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 409)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> MarkAsPaid(Guid id) {
+    var cmd = new MarkOrderAsPaidCommand { OrderId = id };
+    var result = await mediator.Send(cmd);
+    return AppResponse.OkNoData(message: result.Message);
+  }
+
+  [HttpPut("{id:guid}/cancel")]
+  [ProducesResponseType(typeof(ApiResponse), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 404)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> Cancel(Guid id) {
+    var cmd = new CancelOrderCommand { OrderId = id };
+    var result = await mediator.Send(cmd);
+    return AppResponse.OkNoData(message: result.Message);
+  }
+}

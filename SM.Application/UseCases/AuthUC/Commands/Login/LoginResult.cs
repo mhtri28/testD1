@@ -1,5 +1,9 @@
-﻿namespace SM.Application.UseCases.AuthUC.Commands.Login;
+﻿using SM.Application.UseCases.AuthUC.Commands.Login.Token;
 
-public record LoginResult {
-  public string AccessToken { get; init; }
+namespace SM.Application.UseCases.AuthUC.Commands.Login;
+
+public record LoginResult
+{
+    public TokenResult AccessToken { get; set; } = new();
+    public TokenResult RefreshToken { get; set; } = new();
 }
