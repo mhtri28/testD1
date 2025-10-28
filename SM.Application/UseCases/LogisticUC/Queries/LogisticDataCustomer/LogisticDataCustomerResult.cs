@@ -5,10 +5,10 @@
         string Total,
         string? Change,
         string? ChangeType,
-        List<DetailData>? DetailData
+        List<DetailDataLogistic>? DetailData
     );
 
-    public record DetailData(
+    public record DetailDataLogistic(
         string Name,
         int Value
     );
