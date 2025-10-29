@@ -11,6 +11,9 @@ public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderR
   public new async Task<Order?> GetByIdAsync(Guid id, CancellationToken ct = default) {
     return await Set
       .Include(o => o.Items)
+        .ThenInclude(i => i.Product)
+      .Include(o => o.Customer)
+      .Include(o => o.Promotion)
       .FirstOrDefaultAsync(o => o.Id == id, ct);
   }
 
@@ -24,7 +27,10 @@ public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderR
     CancellationToken ct = default
   ) {
     var query = Set
-      .Include(o => o.Items) // Include OrderItems
+      .Include(o => o.Items)
+        .ThenInclude(i => i.Product)
+      .Include(o => o.Customer)
+      .Include(o => o.Promotion)
       .AsQueryable();
 
     // Filter by customerId
