@@ -6,6 +6,7 @@ using SM.Application.DTOs;
 using SM.Application.UseCases.LogisticUC.Queries.LogisticDataCustomer;
 using SM.Application.UseCases.LogisticUC.Queries.LogisticDataOrder;
 using SM.Application.UseCases.LogisticUC.Queries.LogisticDataRevenue;
+using SM.Application.UseCases.LogisticUC.Queries.LogisticDataRevenueNMonth;
 using SM.Application.UseCases.LogisticUC.Queries.LogisticDataOrderStatus;
 
 namespace SM.API.Controllers
@@ -36,6 +37,15 @@ namespace SM.API.Controllers
         public async Task<IActionResult> LogisticDataRevenue([FromQuery] LogisticDataRevenueQueries logisticDataRevenueQueries)
         {
             var result = await mediator.Send(logisticDataRevenueQueries);
+            return AppResponse.Ok(result);
+        }
+
+        [HttpGet]
+        [Route("logisticRevenueNMonth")]
+        [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
+        public async Task<IActionResult> LogisticDataRevenueNMonth([FromQuery] LogisticDataRevenueNMonthQueries query)
+        {
+            var result = await mediator.Send(query);
             return AppResponse.Ok(result);
         }
 

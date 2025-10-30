@@ -6,29 +6,32 @@ using SM.Infrastructure.Database;
 
 namespace SM.Infrastructure.Repositories;
 
-public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderRepository
-{
-    // Override GetByIdAsync to include Items
-    public new async Task<Order?> GetByIdAsync(Guid id, CancellationToken ct = default)
-    {
-        return await Set
-          .Include(o => o.Items)
-          .FirstOrDefaultAsync(o => o.Id == id, ct);
-    }
+public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderRepository {
+  // Override GetByIdAsync to include Items
+  public new async Task<Order?> GetByIdAsync(Guid id, CancellationToken ct = default) {
+    return await Set
+      .Include(o => o.Items)
+        .ThenInclude(i => i.Product)
+      .Include(o => o.Customer)
+      .Include(o => o.Promotion)
+      .FirstOrDefaultAsync(o => o.Id == id, ct);
+  }
 
-    public async Task<(List<Order> Orders, int Total)> GetListAsync(
-      int page,
-      int pageSize,
-      Guid? customerId = null,
-      OrderStatus? status = null,
-      DateTime? fromDate = null,
-      DateTime? toDate = null,
-      CancellationToken ct = default
-    )
-    {
-        var query = Set
-          .Include(o => o.Items) // Include OrderItems
-          .AsQueryable();
+  public async Task<(List<Order> Orders, int Total)> GetListAsync(
+    int page,
+    int pageSize,
+    Guid? customerId = null,
+    OrderStatus? status = null,
+    DateTime? fromDate = null,
+    DateTime? toDate = null,
+    CancellationToken ct = default
+  ) {
+    var query = Set
+      .Include(o => o.Items)
+        .ThenInclude(i => i.Product)
+      .Include(o => o.Customer)
+      .Include(o => o.Promotion)
+      .AsQueryable();
 
         // Filter by customerId
         if (customerId.HasValue)

@@ -18,6 +18,11 @@ public class Order(
   public decimal DiscountAmount { get; private set; } = discountAmount;
   public decimal TotalAmount => TotalPrice - DiscountAmount;
   public List<OrderItem> Items { get; } = [];
+  
+  // Navigation properties
+  public Customer? Customer { get; private set; }
+  public User? User { get; private set; }
+  public Promotion? Promotion { get; private set; }
 
   public void ApplyPromotion(Guid promoId, decimal discountAmount) {
     PromoId = promoId;
