@@ -15,14 +15,14 @@ public class CategoryController(IMediator mediator) : BaseController {
   [HttpGet("{id:guid}")]
   [ProducesResponseType(typeof(ApiResponseWithData<CategoryDto>), 200)]
   public async Task<IActionResult> Get(Guid id) {
-    var cmd = new GetCategoryCommand { Id = id };
+    var cmd = new GetCategoryQuery { Id = id };
     var result = await mediator.Send(cmd);
     return AppResponse.Ok(result.Category);
   }
 
   [HttpGet]
   [ProducesResponseType(typeof(ApiResponseWithDataList<CategoryDto>), 200)]
-  public async Task<IActionResult> GetList([FromQuery] GetCategoriesCommand cmd) {
+  public async Task<IActionResult> GetList([FromQuery] GetCategoriesQuery cmd) {
     var result = await mediator.Send(cmd);
     return AppResponse.OkList(result.Categories, cmd.Page, cmd.PageSize, result.Total);
   }

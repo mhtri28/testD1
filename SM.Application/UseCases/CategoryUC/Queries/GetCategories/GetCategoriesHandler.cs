@@ -8,8 +8,8 @@ namespace SM.Application.UseCases.CategoryUC.Queries.GetCategories;
 
 public class GetCategoriesHandler(
   ICategoryRepository categoryRepository
-) : IRequestHandler<GetCategoriesCommand, GetCategoriesResult> {
-  public async Task<GetCategoriesResult> Handle(GetCategoriesCommand cmd, CancellationToken ct) {
+) : IRequestHandler<GetCategoriesQuery, GetCategoriesResult> {
+  public async Task<GetCategoriesResult> Handle(GetCategoriesQuery cmd, CancellationToken ct) {
     Expression<Func<Category, bool>> criteria =
       x => string.IsNullOrEmpty(cmd.SearchTerm) || x.CategoryName.Contains(cmd.SearchTerm);
 

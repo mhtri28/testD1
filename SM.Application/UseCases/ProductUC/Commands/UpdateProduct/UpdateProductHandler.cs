@@ -12,11 +12,11 @@ public class UpdateProductHandler(
     if (product == null) {
       throw new NotFoundException("Không tìm thấy sản phẩm");
     }
-    
-    product.Update(cmd.ProductName, cmd.Price, cmd.Unit, cmd.Barcode);
+
+    product.Update(cmd.ProductName, cmd.Url, cmd.Price, cmd.Unit, cmd.Barcode);
     product.UpdateCategory(cmd.CategoryId);
     product.UpdateSupplier(cmd.SupplierId);
-    
+
     await productRepository.UpdateAsync(product, ct);
     return Unit.Value;
   }

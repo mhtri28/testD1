@@ -3,9 +3,11 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using SM.Application.Service;
 using SM.Application.Service.Security;
+using SM.Application.Service.Storage;
 using SM.Core.Repositories;
 using SM.Infrastructure.Adapters;
 using SM.Infrastructure.Adapters.Security;
+using SM.Infrastructure.Adapters.Storage;
 using SM.Infrastructure.Database;
 using SM.Infrastructure.Repositories;
 
@@ -27,8 +29,12 @@ public static class ServiceRegistration {
     services.AddScoped<ITransactionManager, TransactionManager>();
 
     // Repositories
+    services.AddRepositories();
+
+    // ImageStorage
     services
-      .AddRepositories();
+      .AddScoped<IImageService, ImageService>()
+      .AddScoped<IUrlResolver, UrlResolver>();
 
     return services;
   }

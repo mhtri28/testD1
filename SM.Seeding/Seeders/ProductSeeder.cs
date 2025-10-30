@@ -65,6 +65,7 @@ public class ProductSeeder(AppDbContext dbContext) : IDbSeeder {
       new Product(
         Utils.IntStringToGuid(p.CategoryId.ToString()),
         Utils.IntStringToGuid(p.SupplierId.ToString()),
+        "/products/template.jpg",
         p.Name, p.Price, p.Unit, p.Barcode
       )
     ).ToList();

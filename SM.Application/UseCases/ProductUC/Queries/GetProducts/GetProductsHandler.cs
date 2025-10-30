@@ -1,13 +1,15 @@
 using System.Linq.Expressions;
 using MediatR;
 using SM.Application.Mapper;
+using SM.Application.Service.Storage;
 using SM.Core.Entities;
 using SM.Core.Repositories;
 
 namespace SM.Application.UseCases.ProductUC.Queries.GetProducts;
 
 public class GetProductsHandler(
-  IProductRepository productRepository
+  IProductRepository productRepository,
+  IUrlResolver urlResolver
 ) : IRequestHandler<GetProductsCommand, GetProductsResult> {
   public async Task<GetProductsResult> Handle(GetProductsCommand cmd, CancellationToken ct) {
     Expression<Func<Product, bool>> criteria = x =>
@@ -20,6 +22,10 @@ public class GetProductsHandler(
     var productDtos = products
       .Select(product => mapper.ToDto(product))
       .ToList();
+
+    foreach (var productDto in productDtos) {
+      productDto.Url = urlResolver.Resolve(productDto.Url);
+    }
 
     var total = await productRepository.CountAsync(criteria, ct);
 

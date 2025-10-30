@@ -14,6 +14,7 @@ public class AddProductHandler(
         cmd.CategoryId,
         cmd.SupplierId,
         cmd.ProductName,
+        cmd.Url,
         cmd.Price,
         cmd.Unit,
         cmd.Barcode
