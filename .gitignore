@@ -26,3 +26,4 @@ secrets.json
 TestResults/
 
 SM.API/appsettings.json
+SM.API/wwwroot
