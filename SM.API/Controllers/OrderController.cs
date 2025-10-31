@@ -11,6 +11,7 @@ using SM.Application.UseCases.OrderUC.Commands.MarkOrderAsPaid;
 using SM.Application.UseCases.OrderUC.Commands.RemovePromotion;
 using SM.Application.UseCases.OrderUC.Queries.GetOrderById;
 using SM.Application.UseCases.OrderUC.Queries.GetOrders;
+using SM.Application.UseCases.OrderUC.Queries.GetCurrentPendingOrders;
 
 namespace SM.API.Controllers;
 
@@ -18,7 +19,7 @@ namespace SM.API.Controllers;
 public class OrderController(IMediator mediator) : BaseController
 {
     [HttpGet]
-    [ProducesResponseType(typeof(ApiResponseWithDataList<OrderDto>), 200)]
+    [ProducesResponseType(typeof(ApiResponseWithData<GetCurrentPendingOrdersResult>), 200)]
     [ProducesResponseType(typeof(ApiErrorResponse), 400)]
     [ProducesResponseType(typeof(ApiErrorResponse), 401)]
     [ProducesResponseType(typeof(ApiErrorResponse), 500)]
@@ -39,6 +40,17 @@ public class OrderController(IMediator mediator) : BaseController
         var query = new GetOrderByIdQuery { OrderId = id };
         var result = await mediator.Send(query);
         return AppResponse.Ok(result.Order, message: "Lấy thông tin đơn hàng thành công");
+    }
+
+    [HttpGet("get-order-current")]
+    [ProducesResponseType(typeof(ApiResponseWithDataList<OrderDto>), 200)]
+    [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+    [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+    [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+    public async Task<IActionResult> GetOrderCurrent()
+    {
+        var result = await mediator.Send(new GetCurrentPendingOrdersQuery());
+        return AppResponse.Ok(result, message: "Lấy đơn hàng chưa hoàn thành trong ngày thành công");
     }
 
 
