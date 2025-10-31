@@ -14,7 +14,7 @@ public class AddProductCommandValidator : AbstractValidator<AddProductCommand> {
       .NotEmpty().WithMessage("Tên sản phẩm là bắt buộc")
       .MaximumLength(200).WithMessage("Tên sản phẩm không được vượt quá 200 ký tự");
 
-    RuleFor(x => x.ProductName)
+    RuleFor(x => x.Url)
       .NotEmpty().WithMessage("Url sản phẩm là bắt buộc");
 
     RuleFor(x => x.Price)
