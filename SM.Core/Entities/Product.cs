@@ -11,8 +11,8 @@ public class Product(
 ) : Base {
   public Guid CategoryId { get; private set; } = categoryId;
   public Guid SupplierId { get; private set; } = supplierId;
-  public string Url { get; private set; } = url;
   public string ProductName { get; private set; } = productName;
+  public string Url { get; private set; } = url;
   public string? Barcode { get; private set; } = barcode;
   public decimal Price { get; private set; } = price;
   public string Unit { get; private set; } = unit;
