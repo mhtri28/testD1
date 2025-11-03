@@ -10,7 +10,7 @@ public class ProductSeeder(AppDbContext dbContext) : IDbSeeder {
 
     var data = new (int CategoryId, int SupplierId, string Name, string Barcode, decimal Price, string Unit, string UrlImage)[] {
         (2, 1, "Coca Cola lon", "8900000000001", 314838, "hộp", "/products/01_CocaColalon.jpg"),
-        (1, 3, "P epsi lon", "8900000000002", 114807, "cái", "/products/02_Pepsilon.jpg"),
+        (1, 3, "Pepsi lon", "8900000000002", 114807, "cái", "/products/02_Pepsilon.jpg"),
         (3, 3, "Trà Xanh 0 độ", "8900000000003", 415725, "tuýp", "/products/03_TraXanh0do.jpg"),
         (2, 1, "Sting dâu", "8900000000004", 351670, "cái", "/products/04_Stingdau.jpg"),
         (3, 2, "Red Bull", "8900000000005", 402179, "lon", "/products/05_RedBull.jpg"),
