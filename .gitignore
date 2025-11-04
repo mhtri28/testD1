@@ -27,3 +27,4 @@ TestResults/
 
 SM.API/appsettings.json
 SM.API/wwwroot
+!wwwroot/products/**
