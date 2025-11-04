@@ -76,4 +76,21 @@ public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderR
             .Where(o => o.OrderDate.Month == month)
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<List<Order>> GetTodayPendingAsync(CancellationToken ct = default)
+    {
+        var utcStart = DateTime.UtcNow.Date;
+        var utcEnd = utcStart.AddDays(1);
+
+        return await Set
+            .Include(o => o.Items)
+                .ThenInclude(i => i.Product)
+            .Include(o => o.Customer)
+            .Include(o => o.Promotion)
+            .Where(o => o.Status == OrderStatus.Pending
+                        && o.OrderDate >= utcStart
+                        && o.OrderDate < utcEnd)
+            .OrderByDescending(o => o.OrderDate)
+            .ToListAsync(ct);
+    }
 }
