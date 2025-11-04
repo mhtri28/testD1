@@ -17,7 +17,7 @@ public class CategorySeeder(AppDbContext dbContext) : IDbSeeder {
     };
 
     for (var i = 1; i <= categories.Count; i++) {
-      categories[i - 1].Id = Utils.IntStringToGuid(i.ToString());
+      categories[i - 1].SetId(Utils.IntStringToGuid(i.ToString()));
     }
 
     await categorySet.AddRangeAsync(categories);

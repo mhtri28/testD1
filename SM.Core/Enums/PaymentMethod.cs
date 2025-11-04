@@ -1,5 +1,10 @@
 ﻿namespace SM.Core.Enums;
 
 public enum PaymentMethod {
-  Cash, Card, BankTransfer, EWallet
+  Cash,
+  Card,
+  BankTransfer,
+  EWallet,
+  VnPay,
+  ZaloPay
 }

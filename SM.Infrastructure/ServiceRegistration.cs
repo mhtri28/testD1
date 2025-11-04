@@ -2,10 +2,12 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using SM.Application.Service;
+using SM.Application.Service.Payment;
 using SM.Application.Service.Security;
 using SM.Application.Service.Storage;
 using SM.Core.Repositories;
 using SM.Infrastructure.Adapters;
+using SM.Infrastructure.Adapters.Payment;
 using SM.Infrastructure.Adapters.Security;
 using SM.Infrastructure.Adapters.Storage;
 using SM.Infrastructure.Database;
@@ -19,6 +21,7 @@ public static class ServiceRegistration {
     services.AddDbContext<AppDbContext>(options =>
       options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString))
     );
+
 
     // Security 
     services
@@ -35,6 +38,9 @@ public static class ServiceRegistration {
     services
       .AddScoped<IImageService, ImageService>()
       .AddScoped<IUrlResolver, UrlResolver>();
+
+    // Payment
+    services.AddScoped<IGatewayFactory, GatewayFactory>();
 
     return services;
   }

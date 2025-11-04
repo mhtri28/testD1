@@ -18,7 +18,8 @@ public class Order(
   public decimal DiscountAmount { get; private set; } = discountAmount;
   public decimal TotalAmount => TotalPrice - DiscountAmount;
   public List<OrderItem> Items { get; } = [];
-  
+  public List<Payment> Payments { get; } = [];
+
   // Navigation properties
   public Customer? Customer { get; private set; }
   public User? User { get; private set; }
