@@ -14,7 +14,7 @@ public class RefreshTokenHandler(
       throw new BadRequestException("Cần có refresh token");
     }
 
-    var id = jwt.ValidateToken(cmd.RefreshToken);
+    var id = jwt.ValidateToken(cmd.RefreshToken, true);
 
     var user = await userRepository.GetByIdAsync(id, ct);
     if (user == null) {
