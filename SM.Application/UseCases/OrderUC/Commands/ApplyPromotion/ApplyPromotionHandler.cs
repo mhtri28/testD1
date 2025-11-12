@@ -1,7 +1,6 @@
 using MediatR;
 using SM.Application.Exceptions;
 using SM.Application.Mapper;
-using SM.Core.Entities;
 using SM.Core.Enums;
 using SM.Core.Repositories;
 
@@ -20,19 +19,22 @@ public class ApplyPromotionHandler(
 
     // 2. Check order status - only allow apply promotion when Pending
     if (order.Status != OrderStatus.Pending) {
-      throw new BadRequestException($"Không thể áp dụng mã giảm giá cho đơn hàng ở trạng thái '{order.Status}'. Chỉ có thể áp dụng khi đơn hàng ở trạng thái 'Pending'");
+      throw new BadRequestException(
+        $"Không thể áp dụng mã giảm giá cho đơn hàng ở trạng thái '{order.Status}'. Chỉ có thể áp dụng khi đơn hàng ở trạng thái 'Pending'");
     }
 
     // 3. Check if order already has promotion
     if (order.PromoId != null) {
-      throw new BadRequestException("Đơn hàng đã có mã giảm giá. Vui lòng xóa mã giảm giá hiện tại trước khi áp dụng mã mới");
+      throw new BadRequestException(
+        "Đơn hàng đã có mã giảm giá. Vui lòng xóa mã giảm giá hiện tại trước khi áp dụng mã mới");
     }
 
     // 4. Get promotion by promo code (Active + Valid at current time)
     // This query already filters: Status=Active, StartDate<=now, EndDate>=now, UsedCount<UsageLimit
     var promotion = await promotionRepository.GetActiveByPromoCodeAsync(cmd.PromoCode, ct);
     if (promotion == null) {
-      throw new NotFoundException($"Không tìm thấy mã giảm giá khả dụng '{cmd.PromoCode}'. Mã có thể đã hết hạn, hết lượt sử dụng hoặc không tồn tại");
+      throw new NotFoundException(
+        $"Không tìm thấy mã giảm giá khả dụng '{cmd.PromoCode}'. Mã có thể đã hết hạn, hết lượt sử dụng hoặc không tồn tại");
     }
 
     // 5. Check order total price >= MinOrderAmount
@@ -51,15 +53,16 @@ public class ApplyPromotionHandler(
       if (promotion.DiscountValue > 100 || promotion.DiscountValue <= 0) {
         throw new BadRequestException("Giá trị phần trăm giảm giá không hợp lệ");
       }
-      
+
       // Calculate discount: TotalPrice * (DiscountValue / 100)
       discountAmount = order.TotalPrice * (promotion.DiscountValue / 100);
-    } else { // DiscountType.Fixed
+    } else {
+      // DiscountType.Fixed
       // Validate fixed value
       if (promotion.DiscountValue <= 0) {
         throw new BadRequestException("Giá trị giảm giá không hợp lệ");
       }
-      
+
       // Fixed discount amount
       discountAmount = promotion.DiscountValue;
     }
