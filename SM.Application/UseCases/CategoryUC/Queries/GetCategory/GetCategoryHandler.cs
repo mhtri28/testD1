@@ -7,8 +7,8 @@ namespace SM.Application.UseCases.CategoryUC.Queries.GetCategory;
 
 public class GetCategoryHandler(
   ICategoryRepository categoryRepository
-) : IRequestHandler<GetCategoryCommand, GetCategoryResult> {
-  public async Task<GetCategoryResult> Handle(GetCategoryCommand cmd, CancellationToken ct) {
+) : IRequestHandler<GetCategoryQuery, GetCategoryResult> {
+  public async Task<GetCategoryResult> Handle(GetCategoryQuery cmd, CancellationToken ct) {
     var category = await categoryRepository.GetByIdAsync(cmd.Id, ct);
 
     if (category == null) {

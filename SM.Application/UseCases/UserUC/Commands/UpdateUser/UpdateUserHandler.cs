@@ -1,11 +1,10 @@
 ﻿using MediatR;
-using SM.Application.Service.Security;
 using SM.Core.Enums;
 using SM.Core.Repositories;
 
 namespace SM.Application.UseCases.UserUC.Commands.UpdateUser
 {
-    public class UpdateUserHandler(IUserRepository userRepository, IPasswordHasher passwordHasher) : IRequestHandler<UpdateUserCommand, UpdateUserResult>
+    public class UpdateUserHandler(IUserRepository userRepository) : IRequestHandler<UpdateUserCommand, UpdateUserResult>
     {
         public async Task<UpdateUserResult> Handle(UpdateUserCommand command, CancellationToken ct)
         {
@@ -21,7 +20,7 @@ namespace SM.Application.UseCases.UserUC.Commands.UpdateUser
 
             await userRepository.UpdateAsync(user);
 
-            return new UpdateUserResult("hehe , ban da update user thanh cong");
+            return new UpdateUserResult("Cập nhật thông tin người dùng thành công");
         }
     }
 }

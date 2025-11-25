@@ -1,5 +1,7 @@
-﻿namespace SM.Core.Repositories;
+﻿using SM.Core.Entities;
 
-public interface ISupplierRepository {
-  
+namespace SM.Core.Repositories;
+
+public interface ISupplierRepository: IRepository<Supplier> {
+
 }

@@ -15,7 +15,7 @@ public class SupplierSeeder(AppDbContext dbContext) : IDbSeeder {
     };
 
     for (var i = 1; i <= suppliers.Count; i++) {
-      suppliers[i - 1].Id = Utils.IntStringToGuid(i.ToString());
+      suppliers[i - 1].SetId(Utils.IntStringToGuid(i.ToString()));
     }
 
     await supplierSet.AddRangeAsync(suppliers);

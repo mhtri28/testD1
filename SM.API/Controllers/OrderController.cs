@@ -8,16 +8,19 @@ using SM.Application.UseCases.OrderUC.Commands.ApplyPromotion;
 using SM.Application.UseCases.OrderUC.Commands.CancelOrder;
 using SM.Application.UseCases.OrderUC.Commands.CreateOrder;
 using SM.Application.UseCases.OrderUC.Commands.MarkOrderAsPaid;
+using SM.Application.UseCases.OrderUC.Commands.PayOrder;
 using SM.Application.UseCases.OrderUC.Commands.RemovePromotion;
+using SM.Application.UseCases.OrderUC.Queries.GetCurrentPendingOrders;
 using SM.Application.UseCases.OrderUC.Queries.GetOrderById;
 using SM.Application.UseCases.OrderUC.Queries.GetOrders;
+using SM.Core.Enums;
 
 namespace SM.API.Controllers;
 
 [Authorize]
 public class OrderController(IMediator mediator) : BaseController {
   [HttpGet]
-  [ProducesResponseType(typeof(ApiResponseWithDataList<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiResponseWithData<GetCurrentPendingOrdersResult>), 200)]
   [ProducesResponseType(typeof(ApiErrorResponse), 400)]
   [ProducesResponseType(typeof(ApiErrorResponse), 401)]
   [ProducesResponseType(typeof(ApiErrorResponse), 500)]
@@ -35,8 +38,19 @@ public class OrderController(IMediator mediator) : BaseController {
   public async Task<IActionResult> GetById(Guid id) {
     var query = new GetOrderByIdQuery { OrderId = id };
     var result = await mediator.Send(query);
-    return AppResponse.Ok(result.Order, message: "Lấy thông tin đơn hàng thành công");
+    return AppResponse.Ok(result.Order, "Lấy thông tin đơn hàng thành công");
   }
+
+  [HttpGet("get-order-current")]
+  [ProducesResponseType(typeof(ApiResponseWithDataList<OrderDto>), 200)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 400)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 401)]
+  [ProducesResponseType(typeof(ApiErrorResponse), 500)]
+  public async Task<IActionResult> GetOrderCurrent() {
+    var result = await mediator.Send(new GetCurrentPendingOrdersQuery());
+    return AppResponse.Ok(result, "Lấy đơn hàng chưa hoàn thành trong ngày thành công");
+  }
+
 
   [HttpPost]
   [ProducesResponseType(typeof(ApiResponseWithData<OrderDto>), 200)]
@@ -46,7 +60,7 @@ public class OrderController(IMediator mediator) : BaseController {
   [ProducesResponseType(typeof(ApiErrorResponse), 500)]
   public async Task<IActionResult> Create([FromBody] CreateOrderCommand cmd) {
     var result = await mediator.Send(cmd);
-    return AppResponse.Ok(result.Order, message: "Tạo đơn hàng thành công");
+    return AppResponse.Ok(result.Order, "Tạo đơn hàng thành công");
   }
 
   [HttpPut("{id:guid}/apply-promotion")]
@@ -61,7 +75,7 @@ public class OrderController(IMediator mediator) : BaseController {
       PromoCode = request.PromoCode
     };
     var result = await mediator.Send(cmd);
-    return AppResponse.Ok(result.Order, message: result.Message);
+    return AppResponse.Ok(result.Order, result.Message);
   }
 
   [HttpPut("{id:guid}/remove-promotion")]
@@ -73,7 +87,7 @@ public class OrderController(IMediator mediator) : BaseController {
   public async Task<IActionResult> RemovePromotion(Guid id) {
     var cmd = new RemovePromotionCommand { OrderId = id };
     var result = await mediator.Send(cmd);
-    return AppResponse.Ok(result.Order, message: result.Message);
+    return AppResponse.Ok(result.Order, result.Message);
   }
 
   [HttpPut("{id:guid}/mark-as-paid")]
@@ -86,7 +100,7 @@ public class OrderController(IMediator mediator) : BaseController {
   public async Task<IActionResult> MarkAsPaid(Guid id) {
     var cmd = new MarkOrderAsPaidCommand { OrderId = id };
     var result = await mediator.Send(cmd);
-    return AppResponse.OkNoData(message: result.Message);
+    return AppResponse.OkNoData(result.Message);
   }
 
   [HttpPut("{id:guid}/cancel")]
@@ -98,6 +112,14 @@ public class OrderController(IMediator mediator) : BaseController {
   public async Task<IActionResult> Cancel(Guid id) {
     var cmd = new CancelOrderCommand { OrderId = id };
     var result = await mediator.Send(cmd);
-    return AppResponse.OkNoData(message: result.Message);
+    return AppResponse.OkNoData(result.Message);
+  }
+
+  [HttpPut("{id:guid}/pay/{method}")]
+  [ProducesResponseType(typeof(ApiResponseWithData<string>), 200)]
+  public async Task<IActionResult> PayOrder(Guid id, PaymentMethod method) {
+    var command = new PayOrderCommand { OrderId = id, Method = method };
+    var result = await mediator.Send(command);
+    return AppResponse.Ok(result.PaymentUrl, "Tạo link thanh toán thành công!");
   }
 }

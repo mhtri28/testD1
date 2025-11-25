@@ -3,12 +3,26 @@ using SM.Core.Exceptions;
 
 namespace SM.Core.Entities;
 
-public class Payment(Guid orderId, decimal amount, PaymentMethod paymentMethod = PaymentMethod.Cash) : Base {
-  public Guid OrderId { get; private set; } = orderId;
-  public decimal Amount { get; private set; } = amount;
-  public PaymentMethod PaymentMethod { get; private set; } = paymentMethod;
+public class Payment : Base {
+  public Payment(Guid orderId, decimal amount, PaymentMethod method, string? url = null) {
+    OrderId = orderId;
+    Amount = amount;
+    PaymentMethod = method;
+    Status = PaymentStatus.Pending;
+    PaymentDate = DateTime.Now;
+    Url = url;
+  }
+
+  private Payment() {
+  }
+
+  public Guid OrderId { get; private set; }
+  public Order? Order { get; private set; }
+  public decimal Amount { get; private set; }
+  public PaymentMethod PaymentMethod { get; private set; }
   public PaymentStatus Status { get; private set; } = PaymentStatus.Pending;
   public DateTime PaymentDate { get; private set; } = DateTime.UtcNow;
+  public string? Url { get; private set; }
 
   public void MarkSuccess() {
     if (Status != PaymentStatus.Pending) {

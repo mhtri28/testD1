@@ -24,9 +24,11 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment> {
 
     builder.Property(p => p.PaymentDate);
 
-    builder.HasOne<Order>()
-      .WithOne()
-      .HasForeignKey<Payment>(p => p.OrderId)
-      .OnDelete(DeleteBehavior.Cascade);
+    builder.Property(p => p.Url);
+
+    builder.HasOne(p => p.Order)
+      .WithMany(o => o.Payments)
+      .HasForeignKey(p => p.OrderId)
+      .OnDelete(DeleteBehavior.Restrict);
   }
 }

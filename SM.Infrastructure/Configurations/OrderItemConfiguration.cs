@@ -17,7 +17,8 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem> {
     builder.Property(oi => oi.Quantity)
       .IsRequired();
 
-    builder.HasOne<Product>()
+    // Configure Product navigation property
+    builder.HasOne(oi => oi.Product)
       .WithMany()
       .HasForeignKey(oi => oi.ProductId)
       .OnDelete(DeleteBehavior.Restrict);
