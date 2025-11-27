@@ -6,6 +6,7 @@ using SM.API.Response.Generic;
 using SM.Application.UseCases.AuthUC.Commands.ChangePassword;
 using SM.Application.UseCases.AuthUC.Commands.Login;
 using SM.Application.UseCases.AuthUC.Commands.RefreshToken;
+using SM.Application.UseCases.AuthUC.Commands.RegisterCustomer;
 using SM.Application.UseCases.AuthUC.Queries.GetProfile;
 
 namespace SM.API.Controllers;
@@ -29,6 +30,15 @@ public class AuthController(IMediator mediator) : BaseController
   {
     var result = await mediator.Send(cmd);
     return AppResponse.Ok(result, message: "Refresh token thành công");
+  }
+
+  [HttpPost("register-customer")]
+  [AllowAnonymous]
+  [ProducesResponseType(typeof(ApiResponse), 200)]
+  public async Task<IActionResult> RegisterCustomer([FromBody] RegisterCustomerCommand cmd)
+  {
+    var result = await mediator.Send(cmd);
+    return AppResponse.OkNoData(result.Message);
   }
 
   [HttpPost("change-password")]

@@ -1,5 +1,6 @@
 ﻿namespace SM.Core.Enums;
 
-public enum Role {
-  Admin, Staff
+public enum Role
+{
+  Admin, Staff, Customer
 }
