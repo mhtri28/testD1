@@ -21,7 +21,7 @@ public class Promotion(
     public decimal MinOrderAmount { get; private set; } = minOrderAmount;
     public int UsageLimit { get; private set; } = usageLimit;
     public int UsedCount { get; private set; }
-    public PromotionStatus Status { get; private set; } = PromotionStatus.Active;
+    public PromotionStatus Status { get; private set; } = PromotionStatus.Inactive;
 
     public void UpdatePromotion(
     string promoCode,
@@ -88,10 +88,10 @@ public class Promotion(
           now >= StartDate &&
           now <= EndDate &&
           UsedCount < UsageLimit &&
-          Status != PromotionStatus.Inactive;
+          Status == PromotionStatus.Inactive;
     }
 
     public bool CanRemove() {
-        return UsedCount == 0;
+        return UsedCount == 0 && Status == PromotionStatus.Inactive;
     }
 }

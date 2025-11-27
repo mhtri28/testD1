@@ -7,7 +7,12 @@ using SM.Core.Repositories;
 namespace SM.Application.UseCases.PromotionUC.Commands.AddPromotion;
 
 public class AddPromotionHandler(IPromotionRepository promotionRepository) : IRequestHandler<AddPromotionCommand, AddPromotionResult> {
-    public async Task<AddPromotionResult> Handle(AddPromotionCommand cmd, CancellationToken ct) {
+    public async Task<AddPromotionResult> Handle(AddPromotionCommand cmd, CancellationToken ct)
+    {
+        var isExistingPromoCode = await promotionRepository.ExistsByPromoCodeAsync(cmd.PromoCode, ct);
+        if (isExistingPromoCode)
+            throw new BadRequestException("Mã khuyến mãi đã tồn tại!");
+        
         var promotion = new Promotion(
             cmd.PromoCode,
             cmd.Description,
