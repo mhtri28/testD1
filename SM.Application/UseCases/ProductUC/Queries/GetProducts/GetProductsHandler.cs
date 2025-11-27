@@ -13,9 +13,12 @@ public class GetProductsHandler(
 ) : IRequestHandler<GetProductsCommand, GetProductsResult> {
   public async Task<GetProductsResult> Handle(GetProductsCommand cmd, CancellationToken ct) {
     Expression<Func<Product, bool>> criteria = x =>
-      (string.IsNullOrEmpty(cmd.SearchTerm) || x.ProductName.Contains(cmd.SearchTerm)) &&
+      (string.IsNullOrEmpty(cmd.SearchTerm) || x.ProductName.Contains(cmd.SearchTerm) || x.Barcode.Contains(cmd.SearchTerm)) &&
       (!cmd.CategoryId.HasValue || x.CategoryId == cmd.CategoryId.Value) &&
-      (!cmd.SupplierId.HasValue || x.SupplierId == cmd.SupplierId.Value);
+      (!cmd.SupplierId.HasValue || x.SupplierId == cmd.SupplierId.Value) &&
+      (!cmd.MinPrice.HasValue || x.Price >= cmd.MinPrice.Value) &&
+      (!cmd.MaxPrice.HasValue || x.Price <= cmd.MaxPrice.Value) &&
+      (string.IsNullOrEmpty(cmd.Unit) || x.Unit == cmd.Unit);
 
     var products = await productRepository.GetByCriteriaAsync(criteria, cmd.Page, cmd.PageSize, ct);
     var mapper = new ProductMapper();
