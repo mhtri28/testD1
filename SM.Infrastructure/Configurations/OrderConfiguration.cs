@@ -25,14 +25,23 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order> {
       .HasForeignKey(oi => oi.OrderId)
       .OnDelete(DeleteBehavior.Cascade);
 
-    builder.HasOne<Customer>()
+    // Configure Customer navigation property
+    builder.HasOne(o => o.Customer)
       .WithMany()
       .HasForeignKey(o => o.CustomerId)
       .OnDelete(DeleteBehavior.Restrict);
 
-    builder.HasOne<User>()
+    // Configure User navigation property
+    builder.HasOne(o => o.User)
       .WithMany()
       .HasForeignKey(o => o.UserId)
       .OnDelete(DeleteBehavior.Restrict);
+
+    // Configure Promotion navigation property (optional relationship)
+    builder.HasOne(o => o.Promotion)
+      .WithMany()
+      .HasForeignKey(o => o.PromoId)
+      .OnDelete(DeleteBehavior.SetNull)
+      .IsRequired(false);
   }
 }

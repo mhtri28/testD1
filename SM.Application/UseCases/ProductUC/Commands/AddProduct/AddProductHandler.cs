@@ -13,6 +13,7 @@ public class AddProductHandler(
       new Product(
         cmd.CategoryId,
         cmd.SupplierId,
+        cmd.Url,
         cmd.ProductName,
         cmd.Price,
         cmd.Unit,

@@ -17,7 +17,7 @@ namespace SM.Application.UseCases.UserUC.Commands.UpdateUser
                 {
                     var user = await userRepository.GetByIdAsync(userId);
                     return user != null;
-                }).WithMessage("Id không tồn tại");
+                }).WithMessage("GUID khoong ton tai");
             RuleFor(x => x.FullName)
                 .NotEmpty().WithMessage("Tên người dùng không được bỏ trống")
                 .MinimumLength(8).WithMessage("Chiều dài tên người dùng tối thiểu là 8")

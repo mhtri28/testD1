@@ -1,6 +1,7 @@
 using SM.API.Extensions;
 using SM.API.Middlewares;
 using SM.Infrastructure;
+using SM.Infrastructure.Adapters.Payment.Config;
 using SM.Seeding;
 using Swashbuckle.AspNetCore.SwaggerUI;
 
@@ -23,6 +24,11 @@ builder.Services.AddCors(options => {
 
 builder.Services.AddExtension(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
+
+// Config
+builder.Services.Configure<VnPayProperties>(
+  builder.Configuration.GetSection("VnPay")
+);
 
 builder.Services.AddScoped<MasterSeeder>();
 
@@ -49,4 +55,5 @@ app.UseCors(allowFrontendPolicy);
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.UseStaticFiles();
 app.Run();

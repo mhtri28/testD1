@@ -27,10 +27,11 @@ public class UserController(IMediator mediator) : BaseController
         return AppResponse.Ok(result);
     }
 
-    [HttpPut]
+    [HttpPut("{id:guid}")]
     [ProducesResponseType(typeof(ApiResponseWithData<UserDto>), 200)]
-    public async Task<IActionResult> UpdateUser([FromBody] UpdateUserCommand request)
+    public async Task<IActionResult> UpdateUser(Guid id, [FromBody] UpdateUserCommand request)
     {
+        request = request with { Id = id };
         var result = await mediator.Send(request);
         return AppResponse.Ok(result);
     }

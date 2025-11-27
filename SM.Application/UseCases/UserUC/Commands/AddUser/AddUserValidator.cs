@@ -23,11 +23,9 @@ namespace SM.Application.UseCases.UserUC.Commands.AddUser
                         {
                             if (string.IsNullOrWhiteSpace(roleStr)) return false;
 
-                            // Thử parse sang enum
                             if (!Enum.TryParse<Role>(roleStr, true, out var parsedRole))
                                 return false;
 
-                            // Danh sách role hợp lệ
                             var validRoles = new[] { Role.Admin, Role.Staff };
 
                             return validRoles.Contains(parsedRole);

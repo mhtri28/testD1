@@ -25,4 +25,8 @@ secrets.json
 .vscode/
 TestResults/
 
+
 SM.API/appsettings.json
+SM.API/wwwroot
+!SM.API/wwwroot/products/
+!SM.API/wwwroot/products/**
