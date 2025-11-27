@@ -10,6 +10,11 @@ public class UpdatePromotionHandler(IPromotionRepository promotionRepository) : 
         if (promotion == null) {
             throw new NotFoundException("Không tìm thấy khuyến mãi");
         }
+        
+        var isExistingPromoCode = await promotionRepository.ExistsByPromoCodeExceptIdAsync(cmd.PromoCode, cmd.Id, ct);
+        if (isExistingPromoCode)
+            throw new BadRequestException("Mã khuyến mãi đã tồn tại!");
+                
         promotion.UpdatePromotion(
             cmd.PromoCode,
             cmd.Description,
