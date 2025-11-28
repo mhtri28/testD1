@@ -15,6 +15,7 @@ public interface IOrderRepository : IRepository<Order>
       CancellationToken ct = default
     );
 
+    Task<List<Order>> GetOrderByMonthAndYear(int month, int year, CancellationToken cancellationToken);
     Task<List<Order>> GetOrderByMonth(int month, CancellationToken cancellationToken);
 
     Task<List<Order>> GetTodayPendingAsync(CancellationToken ct = default);

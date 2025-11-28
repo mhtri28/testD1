@@ -18,7 +18,6 @@ namespace SM.Application.UseCases.UserUC.Queries.GetAllUser
         {
             var users = await _userRepository.GetAllAsync();
 
-            var totalUser = users.Count;
 
             if (!string.IsNullOrWhiteSpace(request.QueryName))
             {
@@ -37,6 +36,7 @@ namespace SM.Application.UseCases.UserUC.Queries.GetAllUser
                 }
             }
 
+            var totalUser = users.Count;
 
             var result = users
                 .Skip(request.PageNumber == 0 || request.PageSize == 0 ? 0 : (request.PageNumber - 1) * request.PageSize)

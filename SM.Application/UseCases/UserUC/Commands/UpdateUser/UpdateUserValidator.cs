@@ -23,20 +23,15 @@ namespace SM.Application.UseCases.UserUC.Commands.UpdateUser
                 .MinimumLength(8).WithMessage("Chiều dài tên người dùng tối thiểu là 8")
                 .When(x => x.FullName != null);
             RuleFor(x => x.Role)
-                .Must(roleStr =>
-                {
-                    if (string.IsNullOrWhiteSpace(roleStr)) return false;
+              .Must(BeValidRole)
+              .WithMessage("Role phải là: Admin, Staff hoặc Customer")
+              .When(x => !string.IsNullOrWhiteSpace(x.Role));
 
-                    if (!Enum.TryParse<Role>(roleStr, true, out var parsedRole))
-                        return false;
+        }
 
-                    var validRoles = new[] { Role.Admin, Role.Staff };
-
-                    return validRoles.Contains(parsedRole);
-                })
-                .WithMessage("Role chỉ được chọn: Admin hoặc Staff")
-                .When(x => x.Role != null);
-
+        private bool BeValidRole(string role)
+        {
+            return Enum.TryParse(typeof(Role), role, true, out _);
         }
     }
 }
