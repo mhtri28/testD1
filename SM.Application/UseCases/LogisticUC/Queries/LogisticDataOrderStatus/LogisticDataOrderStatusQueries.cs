@@ -1,12 +1,15 @@
 using MediatR;
-using System.Collections.Generic;
 
 namespace SM.Application.UseCases.LogisticUC.Queries.LogisticDataOrderStatus
 {
-	public record LogisticDataOrderStatusQueries(int month) : IRequest<List<LogisticDataOrderStatusResult>>
-	{
+    public record LogisticDataOrderStatusQueries(int month, int year) : IRequest<List<LogisticDataOrderStatusResult>>
+    {
 
-	}
+    }
+
+
+
+
 }
 
 

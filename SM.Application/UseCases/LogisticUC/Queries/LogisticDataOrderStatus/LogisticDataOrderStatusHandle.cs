@@ -15,7 +15,7 @@ namespace SM.Application.UseCases.LogisticUC.Queries.LogisticDataOrderStatus
 
         public async Task<List<LogisticDataOrderStatusResult>> Handle(LogisticDataOrderStatusQueries request, CancellationToken cancellationToken)
         {
-            var orderByMonthCurrent = await _orderRepository.GetAllAsync(cancellationToken);
+            var orderByMonthCurrent = await _orderRepository.GetOrderByMonthAndYear(request.month, request.year, cancellationToken);
 
             var grouped = orderByMonthCurrent
                         .GroupBy(c => c.Status)
