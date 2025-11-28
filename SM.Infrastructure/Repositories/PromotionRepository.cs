@@ -25,4 +25,27 @@ public class PromotionRepository(AppDbContext db) : EfRepository<Promotion>(db),
       .OrderBy(x => x.StartDate) // Nếu có nhiều, lấy cái bắt đầu sớm nhất
       .FirstOrDefaultAsync(ct);
   }
+
+  public async Task<bool> ExistsByPromoCodeAsync(string promoCode, CancellationToken ct)
+  {
+    return await Set
+      .AsNoTracking()
+      .AnyAsync(x => x.PromoCode == promoCode, ct);
+  }
+  
+  public async Task<bool> ExistsByPromoCodeExceptIdAsync(
+    string promoCode,
+    Guid id,
+    CancellationToken ct = default
+  )
+  {
+    promoCode = promoCode.Trim().ToUpper();
+
+    return await Set
+      .AsNoTracking()
+      .AnyAsync(x =>
+          x.Id != id &&
+          x.PromoCode.ToUpper() == promoCode,
+        ct);
+  }
 }
