@@ -13,9 +13,9 @@ public class UserController(IMediator mediator) : BaseController
 {
     [HttpGet]
     [ProducesResponseType(typeof(ApiResponseWithData<UserDto>), 200)]
-    public async Task<IActionResult> GetAllUsers([FromQuery] int PageNumber, [FromQuery] int PageSize)
+    public async Task<IActionResult> GetAllUsers([FromQuery] GetAllUserQuery request)
     {
-        var result = await mediator.Send(new GetAllUserQuery(PageNumber, PageSize));
+        var result = await mediator.Send(request);
         return AppResponse.Ok(result);
     }
 
