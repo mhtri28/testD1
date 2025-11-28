@@ -13,7 +13,9 @@ public class GetSuppliersHandler(
     public async Task<GetSuppliersResult> Handle(GetSuppliersCommand cmd, CancellationToken ct)
     {
         Expression<Func<Supplier, bool>> criteria =
-            x => string.IsNullOrEmpty(cmd.Search) || x.Name.Contains(cmd.Search);
+            x => (string.IsNullOrEmpty(cmd.Search) || x.Name.Contains(cmd.Search))
+            && (string.IsNullOrEmpty(cmd.Email) || x.Email.Contains(cmd.Email))
+            && (string.IsNullOrEmpty(cmd.PhoneNumber) || x.Phone.Contains(cmd.PhoneNumber));
 
         var suppliers = await supplierRepository.GetByCriteriaAsync(criteria, cmd.Page, cmd.PageSize, ct);
 
