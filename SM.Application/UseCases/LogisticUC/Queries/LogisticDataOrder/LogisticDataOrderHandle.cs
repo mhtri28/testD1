@@ -31,6 +31,8 @@ namespace SM.Application.UseCases.LogisticUC.Queries.LogisticDataOrder
                                             .Where(c => c.Status.Equals(OrderStatus.Paid))
                                             .Count();
 
+
+
             double changePercent = countOrderInMonthBefore > 0 ? (double)(countOrderInMonthCurrent - countOrderInMonthBefore) / countOrderInMonthBefore : 0;
             string changePercentString = (changePercent >= 0 ? "+" : "") + (changePercent * 100).ToString("F2") + "%";
 
