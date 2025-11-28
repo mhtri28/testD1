@@ -18,19 +18,11 @@ namespace SM.Application.UseCases.UserUC.Commands.AddUser
             RuleFor(x => x.FullName)
                 .NotEmpty().WithMessage("Tên người dùng không được bỏ trống")
                 .MinimumLength(8).WithMessage("Chiều dài tên người dùng tối thiểu là  8");
+            // Validate Role (only allow Admin, Staff, Customer)
             RuleFor(x => x.Role)
-                .Must(roleStr =>
-                        {
-                            if (string.IsNullOrWhiteSpace(roleStr)) return false;
-
-                            if (!Enum.TryParse<Role>(roleStr, true, out var parsedRole))
-                                return false;
-
-                            var validRoles = new[] { Role.Admin, Role.Staff };
-
-                            return validRoles.Contains(parsedRole);
-                        })
-                .WithMessage("Role chỉ được chọn: Admin hoặc Staff");
+                .Must(BeValidRole)
+                .WithMessage("Role phải là: Admin, Staff hoặc Customer")
+                .When(x => !string.IsNullOrWhiteSpace(x.Role));
 
         }
 
@@ -38,6 +30,11 @@ namespace SM.Application.UseCases.UserUC.Commands.AddUser
         {
             var user = await _userRepository.GetByUsernameAsync(username);
             return user is not null ? false : true;
+        }
+
+        private bool BeValidRole(string role)
+        {
+            return Enum.TryParse(typeof(Role), role, true, out _);
         }
 
     }
