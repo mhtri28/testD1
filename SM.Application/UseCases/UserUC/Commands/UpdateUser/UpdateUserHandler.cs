@@ -4,9 +4,9 @@ using SM.Core.Repositories;
 
 namespace SM.Application.UseCases.UserUC.Commands.UpdateUser
 {
-    public class UpdateUserHandler(IUserRepository userRepository) : IRequestHandler<UpdateUserCommand, UpdateUserResult>
+    public class UpdateUserHandler(IUserRepository userRepository) : IRequestHandler<UpdateUserCommand, Unit>
     {
-        public async Task<UpdateUserResult> Handle(UpdateUserCommand command, CancellationToken ct)
+        public async Task<Unit> Handle(UpdateUserCommand command, CancellationToken ct)
         {
 
             var user = await userRepository.GetByIdAsync(command.Id);
@@ -20,7 +20,7 @@ namespace SM.Application.UseCases.UserUC.Commands.UpdateUser
 
             await userRepository.UpdateAsync(user);
 
-            return new UpdateUserResult("Cập nhật thông tin người dùng thành công");
+            return Unit.Value;
         }
     }
 }

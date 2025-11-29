@@ -1,7 +1,9 @@
-﻿namespace SM.Application.UseCases.UserUC.Commands.AddUser
+﻿using SM.Application.DTOs;
+
+namespace SM.Application.UseCases.UserUC.Commands.AddUser
 {
     public record AddUserResult
-    (
-         string Message
-    );
+    {
+        public required UserDto User { get; init; }
+    };
 }
