@@ -9,6 +9,7 @@ namespace SM.Application.UseCases.ProductUC.Queries.GetProducts;
 
 public class GetProductsHandler(
   IProductRepository productRepository,
+  IInventoryRepository inventoryRepository,
   IUrlResolver urlResolver
 ) : IRequestHandler<GetProductsCommand, GetProductsResult> {
   public async Task<GetProductsResult> Handle(GetProductsCommand cmd, CancellationToken ct) {
@@ -26,8 +27,11 @@ public class GetProductsHandler(
       .Select(product => mapper.ToDto(product))
       .ToList();
 
+   
     foreach (var productDto in productDtos) {
       productDto.Url = urlResolver.Resolve(productDto.Url);
+      var inventory = await inventoryRepository.GetByProductIdAsync(productDto.Id, ct);
+      productDto.Quantity = inventory?.Quantity ?? 0; 
     }
 
     var total = await productRepository.CountAsync(criteria, ct);
