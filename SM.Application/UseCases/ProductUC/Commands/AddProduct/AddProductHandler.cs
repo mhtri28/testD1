@@ -17,7 +17,8 @@ public class AddProductHandler(
         cmd.ProductName,
         cmd.Price,
         cmd.Unit,
-        cmd.Barcode
+        cmd.Barcode,
+        cmd.Quantity
       ), ct);
     var mapper = new ProductMapper();
     var productDto = mapper.ToDto(product);

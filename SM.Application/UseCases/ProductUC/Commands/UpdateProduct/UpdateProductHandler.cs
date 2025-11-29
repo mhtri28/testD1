@@ -13,7 +13,7 @@ public class UpdateProductHandler(
       throw new NotFoundException("Không tìm thấy sản phẩm");
     }
 
-    product.Update(cmd.ProductName, cmd.Url, cmd.Price, cmd.Unit, cmd.Barcode);
+    product.Update(cmd.ProductName, cmd.Url, cmd.Price, cmd.Unit, cmd.Barcode, cmd.Quantity);
     product.UpdateCategory(cmd.CategoryId);
     product.UpdateSupplier(cmd.SupplierId);
 

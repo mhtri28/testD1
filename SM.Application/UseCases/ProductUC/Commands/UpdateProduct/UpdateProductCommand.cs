@@ -11,4 +11,5 @@ public record UpdateProductCommand : IRequest<Unit> {
   public decimal? Price { get; init; }
   public string? Unit { get; init; }
   public string? Barcode { get; init; }
+  public int? Quantity { get; init; }
 }
