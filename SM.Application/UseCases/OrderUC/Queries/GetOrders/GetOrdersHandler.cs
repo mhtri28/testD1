@@ -6,13 +6,27 @@ using SM.Core.Repositories;
 namespace SM.Application.UseCases.OrderUC.Queries.GetOrders;
 
 public class GetOrdersHandler(IOrderRepository orderRepository)
-  : IRequestHandler<GetOrdersCommand, GetOrdersResult> {
-  public async Task<GetOrdersResult> Handle(GetOrdersCommand cmd, CancellationToken ct) {
+  : IRequestHandler<GetOrdersCommand, GetOrdersResult>
+{
+  public async Task<GetOrdersResult> Handle(GetOrdersCommand cmd, CancellationToken ct)
+  {
     // Parse status string to enum
     OrderStatus? status = null;
-    if (!string.IsNullOrWhiteSpace(cmd.Status)) {
-      if (Enum.TryParse<OrderStatus>(cmd.Status, true, out var parsedStatus)) {
+    if (!string.IsNullOrWhiteSpace(cmd.Status))
+    {
+      if (Enum.TryParse<OrderStatus>(cmd.Status, true, out var parsedStatus))
+      {
         status = parsedStatus;
+      }
+    }
+
+    // Parse payment method string to enum
+    PaymentMethod? paymentMethod = null;
+    if (!string.IsNullOrWhiteSpace(cmd.PaymentMethod))
+    {
+      if (Enum.TryParse<PaymentMethod>(cmd.PaymentMethod, true, out var parsedMethod))
+      {
+        paymentMethod = parsedMethod;
       }
     }
 
@@ -22,6 +36,7 @@ public class GetOrdersHandler(IOrderRepository orderRepository)
       cmd.PageSize,
       cmd.CustomerId,
       status,
+      paymentMethod,
       cmd.FromDate,
       cmd.ToDate,
       ct
@@ -31,7 +46,8 @@ public class GetOrdersHandler(IOrderRepository orderRepository)
     var mapper = new OrderMapper();
     var orderDtos = orders.Select(o => mapper.ToDto(o)).ToList();
 
-    return new GetOrdersResult {
+    return new GetOrdersResult
+    {
       Orders = orderDtos,
       Total = total
     };
