@@ -1,6 +1,5 @@
 using System.Linq.Expressions;
 using MediatR;
-using SM.Application.DTOs;
 using SM.Core.Entities;
 using SM.Core.Repositories;
 using SM.Application.Mapper;
@@ -14,13 +13,17 @@ public class GetCustomersHandler(
     public async Task<GetCustomersResult> Handle(GetCustomersCommand query, CancellationToken ct)
     {
         Expression<Func<Customer, bool>> criteria =
-            x => string.IsNullOrEmpty(query.Search) ||
-                 x.Name.Contains(query.Search) ||
-                 (x.Phone != null && x.Phone.Contains(query.Search)) ||
-                 (x.Email != null && x.Email.Contains(query.Search)) ||
-                 (x.Address != null && x.Address.Contains(query.Search));
+            x => string.IsNullOrEmpty(query.SearchTerm) ||
+                 x.Name.Contains(query.SearchTerm) ||
+                 (x.Phone != null && x.Phone.Contains(query.SearchTerm)) ||
+                 (x.Email != null && x.Email.Contains(query.SearchTerm)) ||
+                 (x.Address != null && x.Address.Contains(query.SearchTerm));
 
         var customers = await customerRepository.GetByCriteriaAsync(criteria, query.Page, query.PageSize, ct);
+        customers = customers
+            .OrderByDescending(x => x.CreatedAt)
+            .ToList();
+        
         var mapper = new CustomerMapper();
         var customerDtos = customers
             .Select(mapper.ToDto).ToList();
