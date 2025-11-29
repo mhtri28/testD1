@@ -28,6 +28,10 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product> {
     builder.Property(p => p.Barcode)
       .HasMaxLength(100);
 
+    builder.Property(p => p.Quantity)
+      .IsRequired()
+      .HasDefaultValue(0);
+
     builder.Property(p => p.CreatedAt);
 
     builder.HasOne<Category>()
