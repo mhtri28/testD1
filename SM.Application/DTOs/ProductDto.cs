@@ -8,6 +8,6 @@ public class ProductDto : Dto {
   public string? Barcode { get; init; }
   public decimal Price { get; init; }
   public string Unit { get; init; } = "pcs";
-  public int Quantity { get; init; }
+  public int Quantity { get; set; }
   public DateTime CreatedAt { get; init; }
 }

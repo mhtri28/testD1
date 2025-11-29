@@ -3,5 +3,5 @@
 namespace SM.Core.Repositories;
 
 public interface IInventoryRepository : IRepository<Inventory> {
-  Task<Inventory?> GetByProductIdAsync(Guid productId);
+  Task<Inventory?> GetByProductIdAsync(Guid productId, CancellationToken ct = default);
 }

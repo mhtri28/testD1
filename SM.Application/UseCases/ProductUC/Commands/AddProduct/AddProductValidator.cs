@@ -26,5 +26,8 @@ public class AddProductCommandValidator : AbstractValidator<AddProductCommand> {
 
     RuleFor(x => x.Barcode)
       .MaximumLength(100).WithMessage("Barcode không được vượt quá 100 ký tự");
+
+    RuleFor(x => x.Quantity)
+      .GreaterThanOrEqualTo(0).WithMessage("Số lượng phải lớn hơn hoặc bằng 0");
   }
 }
