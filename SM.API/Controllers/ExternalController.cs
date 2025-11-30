@@ -47,7 +47,7 @@ public class ExternalController(
   [HttpPost("payment/vnpay")]
   [AllowAnonymous]
   public async Task<IActionResult> VnPayCallbackHandle([FromQuery] Dictionary<string, string> callbackParams) {
-    var gateway = gatewayFactory.Create(PaymentMethod.VnPay);
+    var gateway = gatewayFactory.Create(PaymentMethod.BankTransfer);
     var (paymentId, orderId, paymentStatus) = gateway.GetPaymentCallback(callbackParams);
     if (paymentStatus != PaymentStatus.Success) {
       return Ok();

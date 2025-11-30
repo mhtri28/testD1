@@ -13,7 +13,7 @@ public class PaymentSeeder(AppDbContext dbContext) : IDbSeeder {
     var orders = await orderSet.ToListAsync();
     var rand = new Random();
 
-    var methods = new[] { PaymentMethod.Cash, PaymentMethod.Card, PaymentMethod.EWallet, PaymentMethod.VnPay };
+    var methods = new[] { PaymentMethod.Cash, PaymentMethod.Card, PaymentMethod.EWallet, PaymentMethod.BankTransfer };
     var payments = new List<Payment>();
 
     foreach (var payment in from order in orders

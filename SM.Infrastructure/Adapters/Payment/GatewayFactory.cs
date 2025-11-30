@@ -12,7 +12,7 @@ public class GatewayFactory(IOptions<VnPayProperties> vnPayOptions) : IGatewayFa
   public IGateway Create(PaymentMethod method) {
     Dictionary<PaymentMethod, IGateway> gateways =
       new() {
-        { PaymentMethod.VnPay, new VnPayGateway(_vnPayProperties) },
+        { PaymentMethod.BankTransfer, new VnPayGateway(_vnPayProperties) },
       };
     return gateways[method];
   }

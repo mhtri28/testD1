@@ -18,7 +18,7 @@ public class PayOrderHandler(
     }
 
     // Check if payment already exists for VnPay
-    if (request.Method == Core.Enums.PaymentMethod.VnPay) {
+    if (request.Method == Core.Enums.PaymentMethod.BankTransfer) {
       var existingPayment = await paymentRepository.GetByOrderIdAsync(
         request.OrderId, 
         request.Method, 
@@ -32,7 +32,7 @@ public class PayOrderHandler(
 
     // Create new payment
     var paymentId = Guid.NewGuid();
-    var paymentUrl = request.Method == Core.Enums.PaymentMethod.VnPay
+    var paymentUrl = request.Method == Core.Enums.PaymentMethod.BankTransfer
       ? gatewayFactory.Create(request.Method).GetPaymentUrl(order.TotalAmount, paymentId, request.OrderId)
       : string.Empty;
 
