@@ -24,7 +24,7 @@ public class GetProductHandler(
     
     // Populate quantity from Inventory table
     var inventory = await inventoryRepository.GetByProductIdAsync(cmd.Id, ct);
-    productDto.Quantity = inventory?.Quantity ?? 0; // Default to 0 if no inventory
+    productDto.Quantity = inventory?.Quantity ?? 0;
     
     return new GetProductResult { Product = productDto };
   }
