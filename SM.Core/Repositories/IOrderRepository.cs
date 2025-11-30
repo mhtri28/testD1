@@ -8,7 +8,7 @@ public interface IOrderRepository : IRepository<Order>
   Task<(List<Order> Orders, int Total)> GetListAsync(
     int page,
     int pageSize,
-    Guid? customerId = null,
+    string? customerName = null,
     OrderStatus? status = null,
     PaymentMethod? paymentMethod = null,
     DateTime? fromDate = null,

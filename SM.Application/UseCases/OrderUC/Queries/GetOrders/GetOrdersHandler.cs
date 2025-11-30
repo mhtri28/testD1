@@ -34,7 +34,7 @@ public class GetOrdersHandler(IOrderRepository orderRepository)
     var (orders, total) = await orderRepository.GetListAsync(
       cmd.Page,
       cmd.PageSize,
-      cmd.CustomerId,
+      cmd.CustomerName,
       status,
       paymentMethod,
       cmd.FromDate,
@@ -46,10 +46,13 @@ public class GetOrdersHandler(IOrderRepository orderRepository)
     var mapper = new OrderMapper();
     var orderDtos = orders.Select(o => mapper.ToDto(o)).ToList();
 
+    var message = total > 0 ? "Lấy danh sách đơn hàng thành công" : "Không tìm thấy đơn hàng nào phù hợp với tiêu chí tìm kiếm";
+
     return new GetOrdersResult
     {
       Orders = orderDtos,
-      Total = total
+      Total = total,
+      Message = message
     };
   }
 }

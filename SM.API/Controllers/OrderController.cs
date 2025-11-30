@@ -29,7 +29,7 @@ public class OrderController(IMediator mediator, ICurrentUser currentUser) : Bas
   public async Task<IActionResult> GetList([FromQuery] GetOrdersCommand cmd)
   {
     var result = await mediator.Send(cmd);
-    return AppResponse.OkList(result.Orders, cmd.Page, cmd.PageSize, result.Total);
+    return AppResponse.OkList(result.Orders, cmd.Page, cmd.PageSize, result.Total, result.Message);
   }
 
   [HttpGet("{id:guid}")]
@@ -60,9 +60,9 @@ public class OrderController(IMediator mediator, ICurrentUser currentUser) : Bas
   [ProducesResponseType(typeof(ApiResponseWithDataList<OrderDto>), 200)]
   public async Task<IActionResult> GetHistory([FromQuery] GetOrdersCommand cmd)
   {
-    cmd = cmd with { CustomerId = currentUser.Id };
+    cmd = cmd with { CustomerName = currentUser.FullName };
     var result = await mediator.Send(cmd);
-    return AppResponse.OkList(result.Orders, cmd.Page, cmd.PageSize, result.Total);
+    return AppResponse.OkList(result.Orders, cmd.Page, cmd.PageSize, result.Total, result.Message);
   }
 
 

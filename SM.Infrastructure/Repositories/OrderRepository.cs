@@ -22,7 +22,7 @@ public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderR
   public async Task<(List<Order> Orders, int Total)> GetListAsync(
     int page,
     int pageSize,
-    Guid? customerId = null,
+    string? customerName = null,
     OrderStatus? status = null,
     PaymentMethod? paymentMethod = null,
     DateTime? fromDate = null,
@@ -38,10 +38,10 @@ public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderR
       .Include(o => o.Payments)
       .AsQueryable();
 
-    // Filter by customerId
-    if (customerId.HasValue)
+    // Filter by customerName
+    if (!string.IsNullOrWhiteSpace(customerName))
     {
-      query = query.Where(o => o.CustomerId == customerId.Value);
+      query = query.Where(o => o.Customer != null && EF.Functions.Like(o.Customer.Name, $"%{customerName}%"));
     }
 
     // Filter by status
