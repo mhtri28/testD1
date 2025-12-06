@@ -8,6 +8,7 @@ using SM.Application.UseCases.CustomerUC.Commands.RemoveCustomer;
 using SM.Application.UseCases.CustomerUC.Commands.UpdateCustomer;
 using SM.Application.UseCases.CustomerUC.Queries.GetCustomers;
 using SM.Application.UseCases.CustomerUC.Queries.GetCustomer;
+using SM.Application.UseCases.AuthUC.Commands.UpdateProfile;
 
 namespace SM.API.Controllers;
 
@@ -55,4 +56,14 @@ public class CustomerController(IMediator mediator) : BaseController
         await mediator.Send(cmd);
         return AppResponse.OkNoData();
     }
+
+    [HttpPut("update-profile")]
+    [ProducesResponseType(typeof(ApiResponse), 200)]
+    public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileCommand cmd)
+    {
+        var result = await mediator.Send(cmd);
+        return result
+            ? AppResponse.Ok(result, message: "Cập nhât thông tin người dùng thành công")
+            : AppResponse.BadRequest("Cập nhât thông tin người dùng thất bại");
+  }
 }
