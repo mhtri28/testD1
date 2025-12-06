@@ -7,6 +7,7 @@ namespace SM.Application.UseCases.AuthUC.Queries.GetProfile;
 
 public class GetProfileHandler(
   IUserRepository userRepository,
+  ICustomerRepository customerRepository,
   ICurrentUser currentUser
 ) : IRequestHandler<GetProfileQuery, GetProfileResult>
 {
@@ -17,9 +18,11 @@ public class GetProfileHandler(
             throw new UnauthorizedAccessException("Người dùng chưa đăng nhập");
         }
         var user = await userRepository.GetByIdAsync(currentUser.Id, ct) ?? throw new KeyNotFoundException("Không tìm thấy người dùng");
+        var customer = await customerRepository.GetByIdAsync(currentUser.Id, ct);
+
         return new GetProfileResult
         {
-            User = new UserMapper().ToDto(user)
+            User = new UserMapper().ToDto(user, customer)
         };
     }
 }
