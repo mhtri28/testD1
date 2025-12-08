@@ -7,7 +7,8 @@ namespace SM.Application.UseCases.AuthUC.Commands.UpdateProfile;
 
 public class UpdateProfileHandler(
     ICustomerRepository customerRepository,
-    ICurrentUser currentUser
+    ICurrentUser currentUser,
+    IUserRepository userRepository
 ) : IRequestHandler<UpdateProfileCommand, bool>
 {
     public async Task<bool> Handle(UpdateProfileCommand cmd, CancellationToken ct)
@@ -18,12 +19,14 @@ public class UpdateProfileHandler(
         }
 
         var customer = await customerRepository.GetByIdAsync(currentUser.Id, ct);
+        var user = await userRepository.GetByIdAsync(currentUser.Id, ct);
 
-        if (customer == null)
+        if (customer == null || user == null)
         {
             throw new NotFoundException("Không tìm thấy khách hàng");
         }
-        customer.Update(cmd.Name, cmd.Phone, cmd.Email, cmd.Address);
+        customer.Update(cmd.FullName, cmd.Phone, cmd.Email, cmd.Address);
+        user.UpdateFullName(cmd.FullName);
         await customerRepository.UpdateAsync(customer, ct);
 
         return true;

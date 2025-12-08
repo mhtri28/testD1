@@ -7,7 +7,7 @@ public class UpdateProfileValidator : AbstractValidator<UpdateProfileCommand>
 {
     public UpdateProfileValidator()
     {
-        RuleFor(x => x.Name)
+        RuleFor(x => x.FullName)
             .NotEmpty().WithMessage("Tên khách hàng không được để trống.")
             .MaximumLength(200).WithMessage("Tên khách hàng không được vượt quá 200 ký tự.");
 
