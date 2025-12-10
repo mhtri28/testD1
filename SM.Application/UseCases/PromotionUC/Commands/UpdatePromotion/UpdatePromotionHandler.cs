@@ -15,9 +15,6 @@ public class UpdatePromotionHandler(IPromotionRepository promotionRepository) : 
         if (isExistingPromoCode)
             throw new BadRequestException("Mã khuyến mãi đã tồn tại!");
         
-        if (!promotion.IsValid())
-            throw new UnprocessableException("Giới hạn sử dụng phải lớn hơn hoặc bằng số lượng đã sử dụng!");
-                
         promotion.UpdatePromotion(
             cmd.PromoCode,
             cmd.Description,

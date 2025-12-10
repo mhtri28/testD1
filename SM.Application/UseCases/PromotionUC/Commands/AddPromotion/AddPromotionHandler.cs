@@ -24,9 +24,6 @@ public class AddPromotionHandler(IPromotionRepository promotionRepository) : IRe
             cmd.UsageLimit
         );
         
-        if (!promotion.IsValid())
-            throw new UnprocessableException("Giới hạn sử dụng phải lớn hơn hoặc bằng số lượng đã sử dụng!");
-
         var addedPromotion = await promotionRepository.AddAsync(promotion, ct);
         var mapper = new PromotionMapper();
         var promotionDto = mapper.ToDto(addedPromotion);
