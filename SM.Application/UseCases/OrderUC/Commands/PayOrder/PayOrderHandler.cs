@@ -17,34 +17,15 @@ public class PayOrderHandler(
       throw new NotFoundException("Đơn hàng không tồn tại");
     }
 
-    // Check if payment already exists for VnPay
-    if (request.Method == Core.Enums.PaymentMethod.BankTransfer) {
-      var existingPayment = await paymentRepository.GetByOrderIdAsync(
-        request.OrderId, 
-        request.Method, 
-        cancellationToken
-      );
-      
-      if (existingPayment != null) {
-        return new PayOrderResult(existingPayment.Url ?? string.Empty);
-      }
-    }
-
     // Create new payment
     var paymentId = Guid.NewGuid();
-    var paymentUrl = request.Method == Core.Enums.PaymentMethod.BankTransfer
-      ? gatewayFactory.Create(request.Method).GetPaymentUrl(order.TotalAmount, paymentId, request.OrderId)
-      : string.Empty;
-
-    var newPayment = new Payment(request.OrderId, order.TotalAmount, request.Method, paymentUrl);
+    var newPayment = new Payment(request.OrderId, order.TotalAmount, request.Method, string.Empty);
     newPayment.SetId(paymentId);
     
-    // Mark as success immediately for Cash payment
-    if (request.Method == Core.Enums.PaymentMethod.Cash) {
-      newPayment.MarkSuccess();
-    }
+    // Mark as success immediately for all payment methods
+    newPayment.MarkSuccess();
     
     await paymentRepository.AddAsync(newPayment, cancellationToken);
-    return new PayOrderResult(newPayment.Url ?? string.Empty);
+    return new PayOrderResult(string.Empty);
   }
 }
