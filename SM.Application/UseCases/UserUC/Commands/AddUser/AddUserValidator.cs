@@ -13,7 +13,7 @@ namespace SM.Application.UseCases.UserUC.Commands.AddUser
             _userRepository = userRepository;
             RuleFor(x => x.UserName)
                 .NotEmpty().WithMessage("Tên tài khoản không được bỏ trống")
-                .MinimumLength(8).WithMessage("Chiều dài tên tài khoản tối thiểu là  8")
+                .MinimumLength(6).WithMessage("Chiều dài tên tài khoản tối thiểu là  6")
                 .MustAsync(BeUniqueUsername).WithMessage("Tên đăng nhập đã tồn tại, vui lòng chọn tên khác.");
             RuleFor(x => x.FullName)
                 .NotEmpty().WithMessage("Tên người dùng không được bỏ trống")
