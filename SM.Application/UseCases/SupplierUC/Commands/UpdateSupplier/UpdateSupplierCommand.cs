@@ -1,4 +1,4 @@
-using MediatR;
+﻿using MediatR;
 
 namespace SM.Application.UseCases.SupplierUC.Commands.UpdateSupplier;
 
