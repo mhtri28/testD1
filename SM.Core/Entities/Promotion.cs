@@ -37,17 +37,28 @@ public class Promotion(
     PromotionStatus status
   ) {
     if (endDate < startDate)
-      throw new Exception("Ngày kết thúc không được nhỏ hơn ngày bắt đầu.");
+      throw new PromotionUpdateException("Ngày kết thúc không được nhỏ hơn ngày bắt đầu.");
 
     // ---- CASE 1: Chưa có bất kỳ lượt sử dụng nào -> cho phép chỉnh full ----
     if (UsedCount == 0)
     {
+      if (startDate.Date != StartDate.Date && startDate.Date < DateTime.Now.Date)
+        throw new PromotionUpdateException("Ngày bắt đầu không được nằm trong quá khứ.");
+
+      if (endDate.Date != EndDate.Date && endDate.Date < DateTime.Now.Date)
+        throw new PromotionUpdateException("Ngày kết thúc không được nằm trong quá khứ.");
+      
       PromoCode = promoCode;
       Description = description;
       DiscountType = discountType;
       DiscountValue = discountValue;
-      StartDate = startDate;
-      EndDate = endDate;
+      
+      if (startDate != StartDate)
+        StartDate = startDate;
+
+      if (endDate != EndDate)
+        EndDate = endDate;
+      
       MinOrderAmount = minOrderAmount;
       UsageLimit = usageLimit;
       Status = status;
@@ -80,7 +91,7 @@ public class Promotion(
       throw new PromotionUpdateException("Ngày kết thúc không được nhỏ hơn ngày bắt đầu hiện tại.");
     
     // Nếu đã có người sử dụng thì không cho rút ngắn
-    if (UsedCount > 0 && endDate < EndDate)
+    if (endDate < EndDate)
       throw new PromotionUpdateException("Không thể rút ngắn ngày kết thúc vì mã đã có lượt sử dụng.");
     
     EndDate = endDate;

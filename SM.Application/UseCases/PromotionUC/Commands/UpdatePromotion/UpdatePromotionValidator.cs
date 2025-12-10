@@ -38,23 +38,6 @@ public class UpdatePromotionValidator : AbstractValidator<UpdatePromotionCommand
             .IsInEnum().WithMessage("Trạng thái không hợp lệ.")
             .Must(status => status == PromotionStatus.Active || status == PromotionStatus.Inactive)
             .WithMessage("Trạng thái chỉ có thể là 'Active' hoặc 'Inactive'.");
-
-        When(x => x.Status == PromotionStatus.Active, () =>
-        {
-            RuleFor(x => x.StartDate)
-                .NotEmpty().WithMessage("Ngày bắt đầu không được để trống.")
-                .Must(date => date.Date >= DateTime.Now.Date)
-                .WithMessage("Ngày bắt đầu không được nằm trong quá khứ.");
-
-            RuleFor(x => x.EndDate)
-                .NotEmpty().WithMessage("Ngày kết thúc không được để trống.")
-                .Must(date => date.Date >= DateTime.Now.Date)
-                .WithMessage("Ngày kết thúc không được nằm trong quá khứ.");
-
-            RuleFor(x => x)
-                .Must(x => x.EndDate >= x.StartDate)
-                .WithMessage("Ngày kết thúc không được sớm hơn ngày bắt đầu.");
-        });
     }
 
     private bool ValidateDiscountValue(DiscountType type, decimal value)
