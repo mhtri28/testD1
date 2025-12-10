@@ -28,6 +28,7 @@ public class ExceptionHandlerMiddleware(RequestDelegate next, ILogger<ExceptionH
       InvalidPromotionException => AppResponse.BadRequest(ex.Message),
       InvalidStatusChangeException => AppResponse.BadRequest(ex.Message),
       OutOfStockException => AppResponse.BadRequest(ex.Message),
+      PromotionUpdateException => AppResponse.BadRequest(ex.Message),
       _ => AppResponse.InternalServerError()
     };
     context.Response.ContentType = "application/json";
