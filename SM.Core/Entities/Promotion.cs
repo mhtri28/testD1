@@ -85,13 +85,19 @@ public class Promotion(
     Status = PromotionStatus.Inactive;
   }
 
-  public bool IsValid() {
-    var now = TimeHelper.Now;
+  // public bool IsValid() {
+  //   var now = TimeHelper.Now;
+  //   return
+  //     now >= StartDate &&
+  //     now <= EndDate &&
+  //     UsedCount < UsageLimit &&
+  //     Status == PromotionStatus.Inactive;
+  // }
+  
+  public bool IsValid()
+  {
     return
-      now >= StartDate &&
-      now <= EndDate &&
-      UsedCount < UsageLimit &&
-      Status == PromotionStatus.Inactive;
+      UsedCount < UsageLimit;
   }
 
   public bool CanRemove() {
