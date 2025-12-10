@@ -76,7 +76,7 @@ public class Jwt(IConfiguration config) : IJwt {
 
     var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
     var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-    var expires = DateTime.UtcNow.Add(expiresIn);
+    var expires = DateTime.Now.Add(expiresIn);
 
     var claims = new List<Claim> {
       new("Id", user.Id.ToString()),

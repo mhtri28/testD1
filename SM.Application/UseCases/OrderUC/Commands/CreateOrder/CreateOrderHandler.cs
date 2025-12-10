@@ -3,6 +3,7 @@ using SM.Application.Exceptions;
 using SM.Application.Mapper;
 using SM.Application.Service.Security;
 using SM.Core.Entities;
+using SM.Core.Enums;
 using SM.Core.Exceptions;
 using SM.Core.Repositories;
 
@@ -13,6 +14,7 @@ public class CreateOrderHandler(
   IProductRepository productRepository,
   ICustomerRepository customerRepository,
   IInventoryRepository inventoryRepository,
+  IPromotionRepository promotionRepository,
   ICurrentUser currentUser
 ) : IRequestHandler<CreateOrderCommand, CreateOrderResult> {
   public async Task<CreateOrderResult> Handle(CreateOrderCommand cmd, CancellationToken ct) {
@@ -31,11 +33,11 @@ public class CreateOrderHandler(
     var userId = currentUser.Id;
 
     // 4. Create order entity (without promotion for now)
-    var order = new Order(cmd.CustomerId, userId, promoId: null, discountAmount: 0);
+    var order = new Order(cmd.CustomerId, userId);
 
     // 5. Process each order item
     var orderItems = new List<OrderItem>();
-    
+
     foreach (var item in cmd.Items) {
       // 5.1. Validate product exists
       var product = await productRepository.GetByIdAsync(item.ProductId, ct);
@@ -49,7 +51,7 @@ public class CreateOrderHandler(
       }
 
       // 5.3. Check inventory availability (but don't decrease yet - only check when Pending -> Paid)
-      var inventory = await inventoryRepository.GetByProductIdAsync(item.ProductId);
+      var inventory = await inventoryRepository.GetByProductIdAsync(item.ProductId, ct);
       if (inventory == null) {
         throw new NotFoundException($"Không tìm thấy tồn kho cho sản phẩm '{product.ProductName}'");
       }
@@ -68,6 +70,25 @@ public class CreateOrderHandler(
 
     // 6. Set items to order
     order.SetItems(orderItems);
+    if (cmd.PromoCode is not null) {
+      var promotion = await promotionRepository.GetActiveByPromoCodeAsync(cmd.PromoCode, ct);
+      if (promotion != null) {
+        if (order.TotalPrice < promotion.MinOrderAmount) {
+          throw new BadRequestException(
+            $"Đơn hàng chưa đủ điều kiện áp dụng mã giảm giá. " +
+            $"Giá trị đơn hàng tối thiểu: {promotion.MinOrderAmount:N0} VNĐ. " +
+            $"Giá trị đơn hàng hiện tại: {order.TotalPrice:N0} VNĐ"
+          );
+        }
+
+        var discountAmount = promotion.DiscountType == DiscountType.Fixed
+          ? promotion.DiscountValue
+          : order.TotalPrice * (promotion.DiscountValue / 100);
+        order.ApplyPromotion(promotion.Id, discountAmount);
+      } else {
+        throw new NotFoundException("Không tìm thấy mã giảm giá: " + cmd.PromoCode);
+      }
+    }
 
     // 7. Save order to database
     await orderRepository.AddAsync(order, ct);

@@ -1,4 +1,5 @@
-﻿using SM.Core.Enums;
+﻿using SM.Core.Common;
+using SM.Core.Enums;
 using SM.Core.Exceptions;
 
 namespace SM.Core.Entities;
@@ -21,7 +22,7 @@ public class Payment : Base {
   public decimal Amount { get; private set; }
   public PaymentMethod PaymentMethod { get; private set; }
   public PaymentStatus Status { get; private set; } = PaymentStatus.Pending;
-  public DateTime PaymentDate { get; private set; } = DateTime.UtcNow;
+  public DateTime PaymentDate { get; private set; } = TimeHelper.Now;
   public string? Url { get; private set; }
 
   public void MarkSuccess() {

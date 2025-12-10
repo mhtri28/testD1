@@ -21,8 +21,7 @@ public static class ServiceRegistration {
     services.AddDbContext<AppDbContext>(options =>
       options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString))
     );
-
-
+    
     // Security 
     services
       .AddScoped<IJwt, Jwt>()

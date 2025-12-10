@@ -1,4 +1,5 @@
-﻿using SM.Core.Enums;
+﻿using SM.Core.Common;
+using SM.Core.Enums;
 
 namespace SM.Core.Entities;
 
@@ -7,7 +8,7 @@ public class User(string username, string password, string? fullName, Role role 
   public string Password { get; private set; } = password;
   public string? FullName { get; private set; } = fullName;
   public Role Role { get; private set; } = role;
-  public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+  public DateTime CreatedAt { get; private set; } = TimeHelper.Now;
 
   public void UpdateFullName(string? fullName) {
     FullName = fullName;

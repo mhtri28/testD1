@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using SM.Core.Common;
 using SM.Core.Entities;
 using SM.Core.Enums;
 using SM.Core.Repositories;
@@ -12,10 +13,10 @@ public class PromotionRepository(AppDbContext db) : EfRepository<Promotion>(db),
   }
 
   public async Task<Promotion?> GetActiveByPromoCodeAsync(string promoCode, CancellationToken ct = default) {
-    var now = DateTime.UtcNow;
-    
+    var now = TimeHelper.Now;
+
     return await Set
-      .Where(x => 
+      .Where(x =>
         x.PromoCode == promoCode &&
         x.Status == PromotionStatus.Active &&
         x.StartDate <= now &&
@@ -26,19 +27,17 @@ public class PromotionRepository(AppDbContext db) : EfRepository<Promotion>(db),
       .FirstOrDefaultAsync(ct);
   }
 
-  public async Task<bool> ExistsByPromoCodeAsync(string promoCode, CancellationToken ct)
-  {
+  public async Task<bool> ExistsByPromoCodeAsync(string promoCode, CancellationToken ct) {
     return await Set
       .AsNoTracking()
       .AnyAsync(x => x.PromoCode == promoCode, ct);
   }
-  
+
   public async Task<bool> ExistsByPromoCodeExceptIdAsync(
     string promoCode,
     Guid id,
     CancellationToken ct = default
-  )
-  {
+  ) {
     promoCode = promoCode.Trim().ToUpper();
 
     return await Set

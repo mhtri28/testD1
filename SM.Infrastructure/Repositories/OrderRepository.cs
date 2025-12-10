@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using SM.Core.Common;
 using SM.Core.Entities;
 using SM.Core.Enums;
 using SM.Core.Repositories;
@@ -6,14 +7,12 @@ using SM.Infrastructure.Database;
 
 namespace SM.Infrastructure.Repositories;
 
-public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderRepository
-{
+public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderRepository {
   // Override GetByIdAsync to include Items
-  public new async Task<Order?> GetByIdAsync(Guid id, CancellationToken ct = default)
-  {
+  public new async Task<Order?> GetByIdAsync(Guid id, CancellationToken ct = default) {
     return await Set
       .Include(o => o.Items)
-        .ThenInclude(i => i.Product)
+      .ThenInclude(i => i.Product)
       .Include(o => o.Customer)
       .Include(o => o.Promotion)
       .FirstOrDefaultAsync(o => o.Id == id, ct);
@@ -28,42 +27,36 @@ public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderR
     DateTime? fromDate = null,
     DateTime? toDate = null,
     CancellationToken ct = default
-  )
-  {
+  ) {
     var query = Set
       .Include(o => o.Items)
-        .ThenInclude(i => i.Product)
+      .ThenInclude(i => i.Product)
       .Include(o => o.Customer)
       .Include(o => o.Promotion)
       .Include(o => o.Payments)
       .AsQueryable();
 
     // Filter by customerName
-    if (!string.IsNullOrWhiteSpace(customerName))
-    {
+    if (!string.IsNullOrWhiteSpace(customerName)) {
       query = query.Where(o => o.Customer != null && EF.Functions.Like(o.Customer.Name, $"%{customerName}%"));
     }
 
     // Filter by status
-    if (status.HasValue)
-    {
+    if (status.HasValue) {
       query = query.Where(o => o.Status == status.Value);
     }
 
     // Filter by payment method
-    if (paymentMethod.HasValue)
-    {
+    if (paymentMethod.HasValue) {
       query = query.Where(o => o.Payments.Any(p => p.PaymentMethod == paymentMethod.Value));
     }
 
     // Filter by date range
-    if (fromDate.HasValue)
-    {
+    if (fromDate.HasValue) {
       query = query.Where(o => o.OrderDate >= fromDate.Value);
     }
 
-    if (toDate.HasValue)
-    {
+    if (toDate.HasValue) {
       query = query.Where(o => o.OrderDate <= toDate.Value);
     }
 
@@ -80,36 +73,33 @@ public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderR
     return (orders, total);
   }
 
-  public async Task<List<Order>> GetOrderByMonthAndYear(int month, int year, CancellationToken cancellationToken)
-  {
+  public async Task<List<Order>> GetOrderByMonthAndYear(int month, int year, CancellationToken cancellationToken) {
     return await Set
-        .Include(o => o.Items)
-        .Where(o => o.OrderDate.Month == month && o.OrderDate.Year == year)
-        .ToListAsync(cancellationToken);
+      .Include(o => o.Items)
+      .Where(o => o.OrderDate.Month == month && o.OrderDate.Year == year)
+      .ToListAsync(cancellationToken);
   }
 
-  public async Task<List<Order>> GetOrderByMonth(int month, CancellationToken cancellationToken)
-  {
+  public async Task<List<Order>> GetOrderByMonth(int month, CancellationToken cancellationToken) {
     return await Set
-        .Include(o => o.Items)
-        .Where(o => o.OrderDate.Month == month)
-        .ToListAsync(cancellationToken);
+      .Include(o => o.Items)
+      .Where(o => o.OrderDate.Month == month)
+      .ToListAsync(cancellationToken);
   }
 
-  public async Task<List<Order>> GetTodayPendingAsync(CancellationToken ct = default)
-  {
-    var utcStart = DateTime.UtcNow.Date;
+  public async Task<List<Order>> GetTodayPendingAsync(CancellationToken ct = default) {
+    var utcStart = TimeHelper.Now.Date;
     var utcEnd = utcStart.AddDays(1);
 
     return await Set
-        .Include(o => o.Items)
-            .ThenInclude(i => i.Product)
-        .Include(o => o.Customer)
-        .Include(o => o.Promotion)
-        .Where(o => o.Status == OrderStatus.Pending
-                    && o.OrderDate >= utcStart
-                    && o.OrderDate < utcEnd)
-        .OrderByDescending(o => o.OrderDate)
-        .ToListAsync(ct);
+      .Include(o => o.Items)
+      .ThenInclude(i => i.Product)
+      .Include(o => o.Customer)
+      .Include(o => o.Promotion)
+      .Where(o => o.Status == OrderStatus.Pending
+                  && o.OrderDate >= utcStart
+                  && o.OrderDate < utcEnd)
+      .OrderByDescending(o => o.OrderDate)
+      .ToListAsync(ct);
   }
 }

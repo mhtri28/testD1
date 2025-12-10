@@ -1,4 +1,5 @@
-﻿using SM.Core.Enums;
+﻿using SM.Core.Common;
+using SM.Core.Enums;
 using SM.Core.Exceptions;
 
 namespace SM.Core.Entities;
@@ -12,7 +13,7 @@ public class Order(
   public Guid CustomerId { get; private set; } = customerId;
   public Guid UserId { get; private set; } = userId;
   public Guid? PromoId { get; private set; } = promoId;
-  public DateTime OrderDate { get; private set; } = DateTime.UtcNow;
+  public DateTime OrderDate { get; private set; } = TimeHelper.Now;
   public OrderStatus Status { get; private set; } = OrderStatus.Pending;
   public decimal TotalPrice => Items.Sum(i => i.Subtotal);
   public decimal DiscountAmount { get; private set; } = discountAmount;

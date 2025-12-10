@@ -10,6 +10,8 @@ public record CreateOrderCommand : IRequest<CreateOrderResult> {
   [Required(ErrorMessage = "Items là bắt buộc")]
   [MinLength(1, ErrorMessage = "Đơn hàng phải có ít nhất 1 sản phẩm")]
   public List<OrderItemRequest> Items { get; init; } = [];
+
+  public string? PromoCode { get; init; }
 }
 
 public record OrderItemRequest {

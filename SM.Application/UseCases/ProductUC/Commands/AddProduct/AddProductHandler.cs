@@ -14,19 +14,19 @@ public class AddProductHandler(
       new Product(
         cmd.CategoryId,
         cmd.SupplierId,
-        cmd.Url,
+        cmd.Url ?? "https://www.shannonfj.com/wp-content/themes/divide-3.3/media/product-placeholder.jpg",
         cmd.ProductName,
         cmd.Price,
         cmd.Unit,
         cmd.Barcode
       ), ct);
-    
+
     // Tạo inventory cho sản phẩm mới
     await inventoryRepository.AddAsync(
       new Inventory(product.Id, cmd.Quantity),
       ct
     );
-    
+
     var mapper = new ProductMapper();
     var productDto = mapper.ToDto(product);
     productDto.Quantity = cmd.Quantity; // Set quantity from command

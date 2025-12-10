@@ -1,4 +1,4 @@
-﻿namespace SM.Seeding.Seeders;
+﻿namespace SM.Seeding.Common;
 
 public static class Utils {
   public static Guid IntStringToGuid(string numberStr) {

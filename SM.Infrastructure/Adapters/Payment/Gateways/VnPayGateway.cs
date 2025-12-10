@@ -25,7 +25,7 @@ public class VnPayGateway(VnPayProperties props) : IGateway {
       { "vnp_Locale", string.IsNullOrEmpty(props.Locale) ? "vn" : props.Locale }
     };
 
-    var now = DateTime.UtcNow.AddHours(7);
+    var now = DateTime.Now.AddHours(7);
     vnpParams["vnp_CreateDate"] = now.ToString("yyyyMMddHHmmss");
     vnpParams["vnp_ExpireDate"] = now.AddMinutes(15).ToString("yyyyMMddHHmmss");
 

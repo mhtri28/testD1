@@ -1,4 +1,5 @@
-﻿using SM.Core.Enums;
+﻿using SM.Core.Common;
+using SM.Core.Enums;
 
 namespace SM.Core.Entities;
 
@@ -12,18 +13,18 @@ public class Promotion(
   decimal minOrderAmount = 0,
   int usageLimit = 0
 ) : Base {
-    public string PromoCode { get; private set; } = promoCode;
-    public string? Description { get; private set; } = description;
-    public DiscountType DiscountType { get; private set; } = discountType;
-    public decimal DiscountValue { get; private set; } = discountValue;
-    public DateTime StartDate { get; private set; } = startDate;
-    public DateTime EndDate { get; private set; } = endDate;
-    public decimal MinOrderAmount { get; private set; } = minOrderAmount;
-    public int UsageLimit { get; private set; } = usageLimit;
-    public int UsedCount { get; private set; }
-    public PromotionStatus Status { get; private set; } = PromotionStatus.Inactive;
+  public string PromoCode { get; private set; } = promoCode;
+  public string? Description { get; private set; } = description;
+  public DiscountType DiscountType { get; private set; } = discountType;
+  public decimal DiscountValue { get; private set; } = discountValue;
+  public DateTime StartDate { get; private set; } = startDate;
+  public DateTime EndDate { get; private set; } = endDate;
+  public decimal MinOrderAmount { get; private set; } = minOrderAmount;
+  public int UsageLimit { get; private set; } = usageLimit;
+  public int UsedCount { get; private set; }
+  public PromotionStatus Status { get; private set; } = PromotionStatus.Active;
 
-    public void UpdatePromotion(
+  public void UpdatePromotion(
     string promoCode,
     string? description,
     DiscountType discountType,
@@ -33,65 +34,67 @@ public class Promotion(
     decimal minOrderAmount,
     int usageLimit,
     PromotionStatus status
-) {
-        if (startDate > endDate)
-            throw new Exception("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
-
-        if (UsedCount == 0) {
-            PromoCode = promoCode;
-            Description = description;
-            DiscountType = discountType;
-            DiscountValue = discountValue;
-            StartDate = startDate;
-            EndDate = endDate;
-            MinOrderAmount = minOrderAmount;
-            UsageLimit = usageLimit;
-            Status = status;
-            return;
-        }
-
-        Description = description ?? Description;
-
-        if (endDate < EndDate) {
-            if (endDate < StartDate)
-                throw new Exception("Ngày kết thúc không được nhỏ hơn ngày bắt đầu hiện tại.");
-        }
-        else if (endDate > EndDate) {
-            EndDate = endDate;
-        }
-
-        if (usageLimit > UsageLimit)
-            UsageLimit = usageLimit;
-
-        Status = status;
+  ) {
+    if (startDate > endDate) {
+      throw new Exception("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
     }
 
-    public void UpdatePromoCode(string promoCode) {
-        PromoCode = promoCode;
+    if (UsedCount == 0) {
+      PromoCode = promoCode;
+      Description = description;
+      DiscountType = discountType;
+      DiscountValue = discountValue;
+      StartDate = startDate;
+      EndDate = endDate;
+      MinOrderAmount = minOrderAmount;
+      UsageLimit = usageLimit;
+      Status = status;
+      return;
     }
 
-    public void IncrementUsedCount() {
-        UsedCount++;
+    Description = description ?? Description;
+
+    if (endDate < EndDate) {
+      if (endDate < StartDate) {
+        throw new Exception("Ngày kết thúc không được nhỏ hơn ngày bắt đầu hiện tại.");
+      }
+    } else if (endDate > EndDate) {
+      EndDate = endDate;
     }
 
-    public void Activate() {
-        Status = PromotionStatus.Active;
+    if (usageLimit > UsageLimit) {
+      UsageLimit = usageLimit;
     }
 
-    public void Inactivate() {
-        Status = PromotionStatus.Inactive;
-    }
+    Status = status;
+  }
 
-    public bool IsValid() {
-        var now = DateTime.UtcNow;
-        return
-          now >= StartDate &&
-          now <= EndDate &&
-          UsedCount < UsageLimit &&
-          Status == PromotionStatus.Inactive;
-    }
+  public void UpdatePromoCode(string promoCode) {
+    PromoCode = promoCode;
+  }
 
-    public bool CanRemove() {
-        return UsedCount == 0 && Status == PromotionStatus.Inactive;
-    }
+  public void IncrementUsedCount() {
+    UsedCount++;
+  }
+
+  public void Activate() {
+    Status = PromotionStatus.Active;
+  }
+
+  public void Inactivate() {
+    Status = PromotionStatus.Inactive;
+  }
+
+  public bool IsValid() {
+    var now = TimeHelper.Now;
+    return
+      now >= StartDate &&
+      now <= EndDate &&
+      UsedCount < UsageLimit &&
+      Status == PromotionStatus.Inactive;
+  }
+
+  public bool CanRemove() {
+    return UsedCount == 0 && Status == PromotionStatus.Inactive;
+  }
 }
