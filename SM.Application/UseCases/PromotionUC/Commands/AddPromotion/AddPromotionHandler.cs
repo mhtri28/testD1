@@ -23,9 +23,9 @@ public class AddPromotionHandler(IPromotionRepository promotionRepository) : IRe
             cmd.MinOrderAmount,
             cmd.UsageLimit
         );
-
+        
         if (!promotion.IsValid())
-            throw new UnprocessableException("Thông tin khuyến mãi không hợp lệ");
+            throw new UnprocessableException("Giới hạn sử dụng phải lớn hơn hoặc bằng số lượng đã sử dụng!");
 
         var addedPromotion = await promotionRepository.AddAsync(promotion, ct);
         var mapper = new PromotionMapper();
