@@ -10,6 +10,7 @@ public class MarkOrderAsPaidHandler(
   IOrderRepository orderRepository,
   IInventoryRepository inventoryRepository,
   IProductRepository productRepository,
+  IPromotionRepository promotionRepository,
   ITransactionManager transactionManager
 ) : IRequestHandler<MarkOrderAsPaidCommand, MarkOrderAsPaidResult> {
   public async Task<MarkOrderAsPaidResult> Handle(MarkOrderAsPaidCommand cmd, CancellationToken ct) {
@@ -48,6 +49,12 @@ public class MarkOrderAsPaidHandler(
         } catch (OutOfStockException ex) {
           throw new BadRequestException($"Lỗi cập nhật tồn kho cho sản phẩm '{productName}': {ex.Message}");
         }
+      }
+
+      if (order.Promotion != null) {
+        var promotion = await promotionRepository.GetByIdAsync(order.Promotion.Id, ct);
+        promotion!.IncrementUsedCount();
+        await promotionRepository.UpdateAsync(promotion, ct);
       }
 
       // 3. Mark order as Paid (will throw InvalidStatusChangeException if not Pending)

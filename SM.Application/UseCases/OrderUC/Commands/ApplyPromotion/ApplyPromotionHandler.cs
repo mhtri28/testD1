@@ -70,12 +70,8 @@ public class ApplyPromotionHandler(
     // 7. Apply promotion to order (with max discount = TotalPrice)
     order.ApplyPromotion(promotion.Id, discountAmount);
 
-    // 8. Increment promotion used count
-    promotion.IncrementUsedCount();
-
     // 9. Update both order and promotion in database
     await orderRepository.UpdateAsync(order, ct);
-    await promotionRepository.UpdateAsync(promotion, ct);
 
     // 10. Map to DTO and return
     var mapper = new OrderMapper();
