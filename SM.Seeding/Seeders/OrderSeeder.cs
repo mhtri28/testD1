@@ -22,10 +22,18 @@ public class OrderSeeder(AppDbContext dbContext) : IDbSeeder {
     var rand = new Random();
     var orders = new List<Order>();
 
-    for (var i = 1; i <= 30; i++) {
+    var startDate = new DateOnly(2025, 7, 1).ToDateTime(TimeOnly.MinValue);
+    var endDate = new DateOnly(2025, 12, 12).ToDateTime(TimeOnly.MinValue);
+    var range = (endDate - startDate).Days;
+
+    for (var i = 1; i <= 150; i++) {
       var customer = customers[rand.Next(customers.Count)];
       var user = users[rand.Next(users.Count)];
+
       var order = new Order(customer.Id, user.Id);
+
+      var randomDate = startDate.AddDays(rand.Next(range + 1));
+      order.SetOrderDate(randomDate);
 
       var chosenProducts = products.OrderBy(_ => rand.Next()).Take(rand.Next(2, 6));
       var items = new List<OrderItem>();
@@ -37,10 +45,10 @@ public class OrderSeeder(AppDbContext dbContext) : IDbSeeder {
       order.SetItems(items);
 
       var promotion = promotions[rand.Next(promotions.Count)];
-
       var discountAmount = 0m;
+
       if (promotion.DiscountType == DiscountType.Fixed) {
-        discountAmount = decimal.Min(discountAmount, order.TotalPrice);
+        discountAmount = Math.Min(promotion.DiscountValue, order.TotalPrice);
       } else {
         discountAmount = promotion.DiscountValue / 100 * order.TotalPrice;
       }
@@ -48,6 +56,13 @@ public class OrderSeeder(AppDbContext dbContext) : IDbSeeder {
       if (promotion.UsedCount < promotion.UsageLimit) {
         order.ApplyPromotion(promotion.Id, discountAmount);
         promotion.IncrementUsedCount();
+      }
+
+      var statusNumber = rand.Next(1, 100);
+      if (statusNumber <= 70) {
+        order.Paid();
+      } else if (statusNumber <= 90) {
+        order.Cancel();
       }
 
       orders.Add(order);

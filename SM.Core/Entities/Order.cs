@@ -25,6 +25,10 @@ public class Order(
   public User? User { get; private set; }
   public Promotion? Promotion { get; private set; }
 
+  public void SetOrderDate(DateTime date) {
+    OrderDate = date;
+  }
+
   public void ApplyPromotion(Guid promoId, decimal discountAmount) {
     PromoId = promoId;
     DiscountAmount = TotalAmount < discountAmount ? TotalAmount : discountAmount;
