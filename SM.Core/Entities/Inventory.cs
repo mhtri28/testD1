@@ -1,16 +1,15 @@
-﻿using SM.Core.Common;
-using SM.Core.Exceptions;
+﻿using SM.Core.Exceptions;
 
 namespace SM.Core.Entities;
 
 public class Inventory(Guid productId, int quantity) : Base {
   public Guid ProductId { get; private set; } = productId;
   public int Quantity { get; private set; } = quantity;
-  public DateTime UpdatedAt { get; private set; } = TimeHelper.Now;
+  public DateTime UpdatedAt { get; private set; } = DateTime.Now;
 
   public void IncreaseQuantity(int quantity) {
     Quantity += quantity;
-    UpdatedAt = TimeHelper.Now;
+    UpdatedAt = DateTime.Now;
   }
 
   public void DecreaseQuantity(int quantity) {
@@ -19,11 +18,11 @@ public class Inventory(Guid productId, int quantity) : Base {
     }
 
     Quantity -= quantity;
-    UpdatedAt = TimeHelper.Now;
+    UpdatedAt = DateTime.Now;
   }
 
   public void UpdateQuantity(int quantity) {
     Quantity = quantity;
-    UpdatedAt = TimeHelper.Now;
+    UpdatedAt = DateTime.Now;
   }
 }

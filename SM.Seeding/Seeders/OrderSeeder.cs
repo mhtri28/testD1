@@ -45,8 +45,11 @@ public class OrderSeeder(AppDbContext dbContext) : IDbSeeder {
         discountAmount = promotion.DiscountValue / 100 * order.TotalPrice;
       }
 
-      order.ApplyPromotion(promotion.Id, discountAmount);
-      promotion.IncrementUsedCount();
+      if (promotion.UsedCount < promotion.UsageLimit) {
+        order.ApplyPromotion(promotion.Id, discountAmount);
+        promotion.IncrementUsedCount();
+      }
+
       orders.Add(order);
     }
 

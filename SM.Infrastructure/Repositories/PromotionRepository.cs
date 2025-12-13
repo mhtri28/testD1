@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using SM.Core.Common;
 using SM.Core.Entities;
 using SM.Core.Enums;
 using SM.Core.Repositories;
@@ -13,7 +12,7 @@ public class PromotionRepository(AppDbContext db) : EfRepository<Promotion>(db),
   }
 
   public async Task<Promotion?> GetActiveByPromoCodeAsync(string promoCode, CancellationToken ct = default) {
-    var now = TimeHelper.Now;
+    var now = DateTime.Now;
 
     return await Set
       .Where(x =>

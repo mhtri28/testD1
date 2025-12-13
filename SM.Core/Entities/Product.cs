@@ -1,6 +1,4 @@
-﻿using SM.Core.Common;
-
-namespace SM.Core.Entities;
+﻿namespace SM.Core.Entities;
 
 public class Product(
   Guid categoryId,
@@ -18,7 +16,7 @@ public class Product(
   public string? Barcode { get; private set; } = barcode;
   public decimal Price { get; private set; } = price;
   public string Unit { get; private set; } = unit;
-  public DateTime CreatedAt { get; private set; } = TimeHelper.Now;
+  public DateTime CreatedAt { get; private set; } = DateTime.Now;
 
   public void Update(string? productName, string? url, decimal? price, string? unit, string? barcode) {
     ProductName = productName ?? ProductName;

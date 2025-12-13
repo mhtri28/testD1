@@ -1,5 +1,4 @@
-﻿using SM.Core.Common;
-using SM.Core.Enums;
+﻿using SM.Core.Enums;
 using SM.Core.Exceptions;
 
 namespace SM.Core.Entities;
@@ -36,29 +35,33 @@ public class Promotion(
     int usageLimit,
     PromotionStatus status
   ) {
-    if (endDate < startDate)
+    if (endDate < startDate) {
       throw new PromotionUpdateException("Ngày kết thúc không được nhỏ hơn ngày bắt đầu.");
+    }
 
     // ---- CASE 1: Chưa có bất kỳ lượt sử dụng nào -> cho phép chỉnh full ----
-    if (UsedCount == 0)
-    {
-      if (startDate.Date != StartDate.Date && startDate.Date < DateTime.Now.Date)
+    if (UsedCount == 0) {
+      if (startDate.Date != StartDate.Date && startDate.Date < DateTime.Now.Date) {
         throw new PromotionUpdateException("Ngày bắt đầu không được nằm trong quá khứ.");
+      }
 
-      if (endDate.Date != EndDate.Date && endDate.Date < DateTime.Now.Date)
+      if (endDate.Date != EndDate.Date && endDate.Date < DateTime.Now.Date) {
         throw new PromotionUpdateException("Ngày kết thúc không được nằm trong quá khứ.");
-      
+      }
+
       PromoCode = promoCode;
       Description = description;
       DiscountType = discountType;
       DiscountValue = discountValue;
-      
-      if (startDate != StartDate)
-        StartDate = startDate;
 
-      if (endDate != EndDate)
+      if (startDate != StartDate) {
+        StartDate = startDate;
+      }
+
+      if (endDate != EndDate) {
         EndDate = endDate;
-      
+      }
+
       MinOrderAmount = minOrderAmount;
       UsageLimit = usageLimit;
       Status = status;
@@ -66,40 +69,48 @@ public class Promotion(
     }
 
     // ---- CASE 2: Đã có người sử dụng -> giới hạn cập nhật ----
-    if (promoCode != PromoCode)
+    if (promoCode != PromoCode) {
       throw new PromotionUpdateException("Không thể thay đổi mã khuyến mãi vì đã có lượt sử dụng.");
-    
-    if (discountType != DiscountType)
+    }
+
+    if (discountType != DiscountType) {
       throw new PromotionUpdateException("Không thể thay đổi loại giảm giá vì đã có lượt sử dụng.");
-    
-    if (discountValue != DiscountValue)
+    }
+
+    if (discountValue != DiscountValue) {
       throw new PromotionUpdateException("Không thể thay đổi giá trị giảm giá vì đã có lượt sử dụng.");
-    
-    if (startDate != StartDate)
+    }
+
+    if (startDate != StartDate) {
       throw new PromotionUpdateException("Không thể thay đổi ngày bắt đầu vì đã có lượt sử dụng.");
-    
-    if (minOrderAmount != MinOrderAmount)
+    }
+
+    if (minOrderAmount != MinOrderAmount) {
       throw new PromotionUpdateException("Không thể thay đổi giá trị đơn hàng tối thiểu vì đã có lượt sử dụng.");
-    
+    }
+
     // ---- Cập nhật các trường được phép ----
-    
+
     // Cho chỉnh mô tả
     Description = description ?? Description;
-    
+
     // Cho phép thay đổi EndDate nhưng phải >= StartDate
-    if (endDate < StartDate)
+    if (endDate < StartDate) {
       throw new PromotionUpdateException("Ngày kết thúc không được nhỏ hơn ngày bắt đầu hiện tại.");
-    
+    }
+
     // Nếu đã có người sử dụng thì không cho rút ngắn
-    if (endDate < EndDate)
+    if (endDate < EndDate) {
       throw new PromotionUpdateException("Không thể rút ngắn ngày kết thúc vì mã đã có lượt sử dụng.");
-    
+    }
+
     EndDate = endDate;
 
     // Cho phép tăng hoặc giảm usageLimit nhưng phải >= UsedCount
-    if (usageLimit < UsedCount)
+    if (usageLimit < UsedCount) {
       throw new PromotionUpdateException($"Giới hạn sử dụng không được nhỏ hơn số lượt đã dùng ({UsedCount}).");
-    
+    }
+
     UsageLimit = usageLimit;
 
     // Cho chỉnh trạng thái
@@ -123,14 +134,14 @@ public class Promotion(
   }
 
   public bool IsValid() {
-    var now = TimeHelper.Now;
+    var now = DateTime.Now;
     return
       now >= StartDate &&
       now <= EndDate &&
       UsedCount < UsageLimit &&
       Status == PromotionStatus.Inactive;
   }
-  
+
   public bool CanRemove() {
     return UsedCount == 0 && Status == PromotionStatus.Inactive;
   }

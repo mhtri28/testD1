@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using SM.Core.Common;
 using SM.Core.Entities;
 using SM.Core.Enums;
 using SM.Core.Repositories;
@@ -88,7 +87,7 @@ public class OrderRepository(AppDbContext db) : EfRepository<Order>(db), IOrderR
   }
 
   public async Task<List<Order>> GetTodayPendingAsync(CancellationToken ct = default) {
-    var utcStart = TimeHelper.Now.Date;
+    var utcStart = DateTime.Now.Date;
     var utcEnd = utcStart.AddDays(1);
 
     return await Set
