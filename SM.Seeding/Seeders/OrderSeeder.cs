@@ -37,9 +37,6 @@ public class OrderSeeder(AppDbContext dbContext) : IDbSeeder {
       order.SetItems(items);
 
       var promotion = promotions[rand.Next(promotions.Count)];
-      if (!promotion.IsValid()) {
-        continue;
-      }
 
       var discountAmount = 0m;
       if (promotion.DiscountType == DiscountType.Fixed) {
@@ -49,6 +46,7 @@ public class OrderSeeder(AppDbContext dbContext) : IDbSeeder {
       }
 
       order.ApplyPromotion(promotion.Id, discountAmount);
+      promotion.IncrementUsedCount();
       orders.Add(order);
     }
 
